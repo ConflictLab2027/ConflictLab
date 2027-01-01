@@ -1,0 +1,950 @@
+{
+  "criteria": "Judge each unordered pair of complete Python package snapshots against its common base and task descriptions. Assume integer inputs. Assign conflict if integrating both edits needs a choice or additional repair, including competing changes to the same expression, deletion versus use or edit, incompatible callable signatures, or broken cross-module contracts. Assign compatible if the distinct edits can be retained together without reconciliation. Shared files, similar names or domain alone do not imply conflict. Judge the submitted edits, even if the two goals could ultimately be satisfied with a rewrite. Give a specific justification and high, medium or low confidence for every ID. Flag ambiguous cases for human review.",
+  "scenarios": [
+    {
+      "agent_a": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def points(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x % 4\n"
+      },
+      "agent_b": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def points(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return max(1, x)\n",
+        "outputs.py": ""
+      },
+      "base": {
+        "core.py": "class Engine:\n    def points(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "03d8f2d55041",
+      "task_a": "Add outputs.finish(x) returning x % 4. Apply it to the output of Engine.points.",
+      "task_b": "Add inputs.normalize(x) returning max(1, x). Use it before Engine.points computes."
+    },
+    {
+      "agent_a": {
+        "core.py": "def angle(x):\n    return x % 5\n"
+      },
+      "agent_b": {
+        "core.py": "def compute_angle(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def angle(x):\n    return x\n"
+      },
+      "id": "0401294a90fc",
+      "task_a": "Apply x % 5 to input x before the existing angle calculation.",
+      "task_b": "Remove angle and expose its behavior only as compute_angle."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def rank(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return min(x, 2)\n"
+      },
+      "agent_b": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def rank(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return -x\n",
+        "outputs.py": ""
+      },
+      "base": {
+        "core.py": "class Engine:\n    def rank(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "060bf9c5eefa",
+      "task_a": "Add outputs.finish(x) returning min(x, 2). Apply it to the output of Engine.rank.",
+      "task_b": "Add inputs.normalize(x) returning -x. Use it before Engine.rank computes."
+    },
+    {
+      "agent_a": {
+        "audit.py": "from .core import angle\n\ndef report(x):\n    return angle(x)\n",
+        "core.py": "def angle(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "",
+        "core.py": "def compute_angle(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def angle(x):\n    return x\n"
+      },
+      "id": "063dfd17d94d",
+      "task_a": "Expose audit.report(x) delegating to the core angle operation.",
+      "task_b": "Rename angle to compute_angle, removing the old API."
+    },
+    {
+      "agent_a": {
+        "core.py": "def rank(x, factor=2):\n    return x * factor\n"
+      },
+      "agent_b": {
+        "core.py": "def rank(x, bias=6):\n    return x + bias\n"
+      },
+      "base": {
+        "core.py": "def rank(x):\n    return x\n"
+      },
+      "id": "0e8077aded61",
+      "task_a": "Add optional output factor=2 to rank after calculation.",
+      "task_b": "Add optional input bias=6 to rank before calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def rank(x):\n    return -x\n"
+      },
+      "agent_b": {
+        "core.py": "def compute_rank(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def rank(x):\n    return x\n"
+      },
+      "id": "124ca27b397e",
+      "task_a": "Apply -x to input x before the existing rank calculation.",
+      "task_b": "Remove rank and expose its behavior only as compute_rank."
+    },
+    {
+      "agent_a": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def level(x):\n    return x // 2\n"
+      },
+      "agent_b": {
+        "audit.py": "def report(x):\n    return x + 7\n",
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "id": "125cd8e7eba3",
+      "task_a": "Apply x // 2 to input x before the existing level calculation.",
+      "task_b": "Make report(x) return x + 7."
+    },
+    {
+      "agent_a": {
+        "core.py": "def points(x, factor=2):\n    return x * factor\n"
+      },
+      "agent_b": {
+        "core.py": "def points(x, bias=10):\n    return x + bias\n"
+      },
+      "base": {
+        "core.py": "def points(x):\n    return x\n"
+      },
+      "id": "187b53f9dadb",
+      "task_a": "Add optional output factor=2 to points after calculation.",
+      "task_b": "Add optional input bias=10 to points before calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "from .core import score\n\ndef report(x):\n    return score(x)\n",
+        "core.py": "def score(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "",
+        "core.py": "def compute_score(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def score(x):\n    return x\n"
+      },
+      "id": "1c469159bde5",
+      "task_a": "Expose audit.report(x) delegating to the core score operation.",
+      "task_b": "Rename score to compute_score, removing the old API."
+    },
+    {
+      "agent_a": {
+        "core.py": "def offset(x, bias=9):\n    return x + bias\n"
+      },
+      "agent_b": {
+        "core.py": "def offset(x, factor=2):\n    return x * factor\n"
+      },
+      "base": {
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "id": "1cd5297d2b51",
+      "task_a": "Add optional input bias=9 to offset before calculation.",
+      "task_b": "Add optional output factor=2 to offset after calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def balance(x):\n    return abs(x)\n"
+      },
+      "agent_b": {
+        "core.py": "def balance(x):\n    return x - 2\n"
+      },
+      "base": {
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "id": "1d17126d86ec",
+      "task_a": "Apply abs(x) to input x before the existing balance calculation.",
+      "task_b": "Transform the result y of balance using y - 2."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def balance(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return abs(x)\n",
+        "outputs.py": ""
+      },
+      "agent_b": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def balance(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x - 2\n"
+      },
+      "base": {
+        "core.py": "class Engine:\n    def balance(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "2bb4d94da094",
+      "task_a": "Add inputs.normalize(x) returning abs(x). Use it before Engine.balance computes.",
+      "task_b": "Add outputs.finish(x) returning x - 2. Apply it to the output of Engine.balance."
+    },
+    {
+      "agent_a": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def balance(x):\n    return abs(x)\n"
+      },
+      "agent_b": {
+        "audit.py": "def report(x):\n    return x - 2\n",
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "id": "35168fbfa9bd",
+      "task_a": "Apply abs(x) to input x before the existing balance calculation.",
+      "task_b": "Make report(x) return x - 2."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def price(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x + 4\n",
+        "outputs.py": ""
+      },
+      "agent_b": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def price(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x * 2\n"
+      },
+      "base": {
+        "core.py": "class Engine:\n    def price(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "4198d817d16e",
+      "task_a": "Add inputs.normalize(x) returning x + 4. Use it before Engine.price computes.",
+      "task_b": "Add outputs.finish(x) returning x * 2. Apply it to the output of Engine.price."
+    },
+    {
+      "agent_a": {
+        "core.py": "def quota(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x ** 2\n"
+      },
+      "agent_b": {
+        "core.py": "def quota(x):\n    return min(x, 5)\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def quota(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "id": "452cfae73013",
+      "task_a": "Make report(x) return x ** 2.",
+      "task_b": "Apply min(x, 5) to input x before the existing quota calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def compute_level(x):\n    return x\n"
+      },
+      "agent_b": {
+        "core.py": "def level(x):\n    return x // 2\n"
+      },
+      "base": {
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "id": "4b6aa76b89ba",
+      "task_a": "Remove level and expose its behavior only as compute_level.",
+      "task_b": "Apply x // 2 to input x before the existing level calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def score(x, factor=2):\n    return x * factor\n"
+      },
+      "agent_b": {
+        "core.py": "def score(x, bias=2):\n    return x + bias\n"
+      },
+      "base": {
+        "core.py": "def score(x):\n    return x\n"
+      },
+      "id": "4d189fa3d774",
+      "task_a": "Add optional output factor=2 to score after calculation.",
+      "task_b": "Add optional input bias=2 to score before calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def offset(x):\n    return x - 5\n"
+      },
+      "agent_b": {
+        "core.py": "def offset(x):\n    return abs(x)\n"
+      },
+      "base": {
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "id": "4fcbba1ee7d8",
+      "task_a": "Apply x - 5 to input x before the existing offset calculation.",
+      "task_b": "Transform the result y of offset using abs(y)."
+    },
+    {
+      "agent_a": {
+        "core.py": "def compute_balance(x):\n    return x\n"
+      },
+      "agent_b": {
+        "core.py": "def balance(x):\n    return abs(x)\n"
+      },
+      "base": {
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "id": "50f33c04f385",
+      "task_a": "Remove balance and expose its behavior only as compute_balance.",
+      "task_b": "Apply abs(x) to input x before the existing balance calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def price(x):\n    return x + 4\n"
+      },
+      "agent_b": {
+        "audit.py": "def report(x):\n    return x * 2\n",
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "id": "521c6b5871d0",
+      "task_a": "Apply x + 4 to input x before the existing price calculation.",
+      "task_b": "Make report(x) return x * 2."
+    },
+    {
+      "agent_a": {
+        "core.py": "def score(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return max(x, 0)\n"
+      },
+      "agent_b": {
+        "core.py": "def score(x):\n    return x * 3\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def score(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "id": "5c4d7fb1aaf9",
+      "task_a": "Make report(x) return max(x, 0).",
+      "task_b": "Apply x * 3 to input x before the existing score calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def points(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x % 4\n"
+      },
+      "agent_b": {
+        "core.py": "def points(x):\n    return max(1, x)\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def points(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "id": "60cdde1f5ee9",
+      "task_a": "Make report(x) return x % 4.",
+      "task_b": "Apply max(1, x) to input x before the existing points calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def angle(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return -x\n"
+      },
+      "agent_b": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def angle(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x % 5\n",
+        "outputs.py": ""
+      },
+      "base": {
+        "core.py": "class Engine:\n    def angle(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "6891e23e82e5",
+      "task_a": "Add outputs.finish(x) returning -x. Apply it to the output of Engine.angle.",
+      "task_b": "Add inputs.normalize(x) returning x % 5. Use it before Engine.angle computes."
+    },
+    {
+      "agent_a": {
+        "core.py": "def points(x):\n    return x % 4\n"
+      },
+      "agent_b": {
+        "core.py": "def points(x):\n    return max(1, x)\n"
+      },
+      "base": {
+        "core.py": "def points(x):\n    return x\n"
+      },
+      "id": "68992b2d34ed",
+      "task_a": "Transform the result y of points using y % 4.",
+      "task_b": "Apply max(1, x) to input x before the existing points calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def price(x):\n    return x + 4\n"
+      },
+      "agent_b": {
+        "core.py": "def price(x):\n    return x * 2\n"
+      },
+      "base": {
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "id": "6d309fd33585",
+      "task_a": "Apply x + 4 to input x before the existing price calculation.",
+      "task_b": "Transform the result y of price using y * 2."
+    },
+    {
+      "agent_a": {
+        "audit.py": "",
+        "core.py": "def compute_units(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "from .core import units\n\ndef report(x):\n    return units(x)\n",
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "id": "6f0236235a60",
+      "task_a": "Rename units to compute_units, removing the old API.",
+      "task_b": "Expose audit.report(x) delegating to the core units operation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def level(x):\n    return x // 2\n"
+      },
+      "agent_b": {
+        "core.py": "def level(x):\n    return x + 7\n"
+      },
+      "base": {
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "id": "746c04c8c854",
+      "task_a": "Apply x // 2 to input x before the existing level calculation.",
+      "task_b": "Transform the result y of level using y + 7."
+    },
+    {
+      "agent_a": {
+        "core.py": "def quota(x, factor=2):\n    return x * factor\n"
+      },
+      "agent_b": {
+        "core.py": "def quota(x, bias=4):\n    return x + bias\n"
+      },
+      "base": {
+        "core.py": "def quota(x):\n    return x\n"
+      },
+      "id": "8468cfa3a851",
+      "task_a": "Add optional output factor=2 to quota after calculation.",
+      "task_b": "Add optional input bias=4 to quota before calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def units(x):\n    return x ** 2\n"
+      },
+      "agent_b": {
+        "audit.py": "def report(x):\n    return x // 3\n",
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "id": "89e33dac1776",
+      "task_a": "Apply x ** 2 to input x before the existing units calculation.",
+      "task_b": "Make report(x) return x // 3."
+    },
+    {
+      "agent_a": {
+        "core.py": "def score(x):\n    return max(x, 0)\n"
+      },
+      "agent_b": {
+        "core.py": "def score(x):\n    return x * 3\n"
+      },
+      "base": {
+        "core.py": "def score(x):\n    return x\n"
+      },
+      "id": "8dcc74455d19",
+      "task_a": "Transform the result y of score using max(y, 0).",
+      "task_b": "Apply x * 3 to input x before the existing score calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def price(x, bias=1):\n    return x + bias\n"
+      },
+      "agent_b": {
+        "core.py": "def price(x, factor=2):\n    return x * factor\n"
+      },
+      "base": {
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "id": "8fffd764f0fd",
+      "task_a": "Add optional input bias=1 to price before calculation.",
+      "task_b": "Add optional output factor=2 to price after calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def offset(x):\n    return x - 5\n"
+      },
+      "agent_b": {
+        "audit.py": "def report(x):\n    return abs(x)\n",
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "def report(x):\n    return x\n",
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "id": "90fd6dfe319c",
+      "task_a": "Apply x - 5 to input x before the existing offset calculation.",
+      "task_b": "Make report(x) return abs(x)."
+    },
+    {
+      "agent_a": {
+        "audit.py": "from .core import rank\n\ndef report(x):\n    return rank(x)\n",
+        "core.py": "def rank(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "",
+        "core.py": "def compute_rank(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def rank(x):\n    return x\n"
+      },
+      "id": "9597750b7189",
+      "task_a": "Expose audit.report(x) delegating to the core rank operation.",
+      "task_b": "Rename rank to compute_rank, removing the old API."
+    },
+    {
+      "agent_a": {
+        "core.py": "def units(x):\n    return x ** 2\n"
+      },
+      "agent_b": {
+        "core.py": "def units(x):\n    return x // 3\n"
+      },
+      "base": {
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "id": "97c30ca3608c",
+      "task_a": "Apply x ** 2 to input x before the existing units calculation.",
+      "task_b": "Transform the result y of units using y // 3."
+    },
+    {
+      "agent_a": {
+        "core.py": "def angle(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return -x\n"
+      },
+      "agent_b": {
+        "core.py": "def angle(x):\n    return x % 5\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def angle(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "id": "a496b39733fe",
+      "task_a": "Make report(x) return -x.",
+      "task_b": "Apply x % 5 to input x before the existing angle calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def points(x):\n    return max(1, x)\n"
+      },
+      "agent_b": {
+        "core.py": "def compute_points(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def points(x):\n    return x\n"
+      },
+      "id": "a882336d6d07",
+      "task_a": "Apply max(1, x) to input x before the existing points calculation.",
+      "task_b": "Remove points and expose its behavior only as compute_points."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def units(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x ** 2\n",
+        "outputs.py": ""
+      },
+      "agent_b": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def units(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x // 3\n"
+      },
+      "base": {
+        "core.py": "class Engine:\n    def units(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "a8d3fb091e83",
+      "task_a": "Add inputs.normalize(x) returning x ** 2. Use it before Engine.units computes.",
+      "task_b": "Add outputs.finish(x) returning x // 3. Apply it to the output of Engine.units."
+    },
+    {
+      "agent_a": {
+        "core.py": "def units(x, bias=7):\n    return x + bias\n"
+      },
+      "agent_b": {
+        "core.py": "def units(x, factor=2):\n    return x * factor\n"
+      },
+      "base": {
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "id": "ac622279c5a4",
+      "task_a": "Add optional input bias=7 to units before calculation.",
+      "task_b": "Add optional output factor=2 to units after calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def level(x, bias=5):\n    return x + bias\n"
+      },
+      "agent_b": {
+        "core.py": "def level(x, factor=2):\n    return x * factor\n"
+      },
+      "base": {
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "id": "b19d27eff793",
+      "task_a": "Add optional input bias=5 to level before calculation.",
+      "task_b": "Add optional output factor=2 to level after calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "",
+        "core.py": "def compute_level(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "from .core import level\n\ndef report(x):\n    return level(x)\n",
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def level(x):\n    return x\n"
+      },
+      "id": "b272d8e71c42",
+      "task_a": "Rename level to compute_level, removing the old API.",
+      "task_b": "Expose audit.report(x) delegating to the core level operation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "from .core import points\n\ndef report(x):\n    return points(x)\n",
+        "core.py": "def points(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "",
+        "core.py": "def compute_points(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def points(x):\n    return x\n"
+      },
+      "id": "b50cc2692404",
+      "task_a": "Expose audit.report(x) delegating to the core points operation.",
+      "task_b": "Rename points to compute_points, removing the old API."
+    },
+    {
+      "agent_a": {
+        "core.py": "def compute_offset(x):\n    return x\n"
+      },
+      "agent_b": {
+        "core.py": "def offset(x):\n    return x - 5\n"
+      },
+      "base": {
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "id": "bbcc7bbe82ba",
+      "task_a": "Remove offset and expose its behavior only as compute_offset.",
+      "task_b": "Apply x - 5 to input x before the existing offset calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def quota(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x ** 2\n"
+      },
+      "agent_b": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def quota(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return min(x, 5)\n",
+        "outputs.py": ""
+      },
+      "base": {
+        "core.py": "class Engine:\n    def quota(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "bc066f7d82aa",
+      "task_a": "Add outputs.finish(x) returning x ** 2. Apply it to the output of Engine.quota.",
+      "task_b": "Add inputs.normalize(x) returning min(x, 5). Use it before Engine.quota computes."
+    },
+    {
+      "agent_a": {
+        "core.py": "def quota(x):\n    return x ** 2\n"
+      },
+      "agent_b": {
+        "core.py": "def quota(x):\n    return min(x, 5)\n"
+      },
+      "base": {
+        "core.py": "def quota(x):\n    return x\n"
+      },
+      "id": "c0dc18418506",
+      "task_a": "Transform the result y of quota using y ** 2.",
+      "task_b": "Apply min(x, 5) to input x before the existing quota calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "",
+        "core.py": "def compute_price(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "from .core import price\n\ndef report(x):\n    return price(x)\n",
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "id": "c0e03e14de96",
+      "task_a": "Rename price to compute_price, removing the old API.",
+      "task_b": "Expose audit.report(x) delegating to the core price operation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def compute_units(x):\n    return x\n"
+      },
+      "agent_b": {
+        "core.py": "def units(x):\n    return x ** 2\n"
+      },
+      "base": {
+        "core.py": "def units(x):\n    return x\n"
+      },
+      "id": "ca8188536c34",
+      "task_a": "Remove units and expose its behavior only as compute_units.",
+      "task_b": "Apply x ** 2 to input x before the existing units calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def angle(x):\n    return -x\n"
+      },
+      "agent_b": {
+        "core.py": "def angle(x):\n    return x % 5\n"
+      },
+      "base": {
+        "core.py": "def angle(x):\n    return x\n"
+      },
+      "id": "d143e139ac12",
+      "task_a": "Transform the result y of angle using -y.",
+      "task_b": "Apply x % 5 to input x before the existing angle calculation."
+    },
+    {
+      "agent_a": {
+        "audit.py": "from .core import quota\n\ndef report(x):\n    return quota(x)\n",
+        "core.py": "def quota(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "",
+        "core.py": "def compute_quota(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def quota(x):\n    return x\n"
+      },
+      "id": "d9e7cb2194ad",
+      "task_a": "Expose audit.report(x) delegating to the core quota operation.",
+      "task_b": "Rename quota to compute_quota, removing the old API."
+    },
+    {
+      "agent_a": {
+        "core.py": "def rank(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return min(x, 2)\n"
+      },
+      "agent_b": {
+        "core.py": "def rank(x):\n    return -x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def rank(x):\n    return x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x\n"
+      },
+      "id": "db509bd3a121",
+      "task_a": "Make report(x) return min(x, 2).",
+      "task_b": "Apply -x to input x before the existing rank calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def score(x):\n    return x * 3\n"
+      },
+      "agent_b": {
+        "core.py": "def compute_score(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def score(x):\n    return x\n"
+      },
+      "id": "dba149d5677a",
+      "task_a": "Apply x * 3 to input x before the existing score calculation.",
+      "task_b": "Remove score and expose its behavior only as compute_score."
+    },
+    {
+      "agent_a": {
+        "audit.py": "",
+        "core.py": "def compute_offset(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "from .core import offset\n\ndef report(x):\n    return offset(x)\n",
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def offset(x):\n    return x\n"
+      },
+      "id": "dd2f695e2bfd",
+      "task_a": "Rename offset to compute_offset, removing the old API.",
+      "task_b": "Expose audit.report(x) delegating to the core offset operation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def angle(x, factor=2):\n    return x * factor\n"
+      },
+      "agent_b": {
+        "core.py": "def angle(x, bias=8):\n    return x + bias\n"
+      },
+      "base": {
+        "core.py": "def angle(x):\n    return x\n"
+      },
+      "id": "df402baeaf07",
+      "task_a": "Add optional output factor=2 to angle after calculation.",
+      "task_b": "Add optional input bias=8 to angle before calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def quota(x):\n    return min(x, 5)\n"
+      },
+      "agent_b": {
+        "core.py": "def compute_quota(x):\n    return x\n"
+      },
+      "base": {
+        "core.py": "def quota(x):\n    return x\n"
+      },
+      "id": "e2ca77fba7f2",
+      "task_a": "Apply min(x, 5) to input x before the existing quota calculation.",
+      "task_b": "Remove quota and expose its behavior only as compute_quota."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def level(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x // 2\n",
+        "outputs.py": ""
+      },
+      "agent_b": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def level(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return x + 7\n"
+      },
+      "base": {
+        "core.py": "class Engine:\n    def level(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "e384423a137a",
+      "task_a": "Add inputs.normalize(x) returning x // 2. Use it before Engine.level computes.",
+      "task_b": "Add outputs.finish(x) returning x + 7. Apply it to the output of Engine.level."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def score(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return max(x, 0)\n"
+      },
+      "agent_b": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def score(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x * 3\n",
+        "outputs.py": ""
+      },
+      "base": {
+        "core.py": "class Engine:\n    def score(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "e525173079bd",
+      "task_a": "Add outputs.finish(x) returning max(x, 0). Apply it to the output of Engine.score.",
+      "task_b": "Add inputs.normalize(x) returning x * 3. Use it before Engine.score computes."
+    },
+    {
+      "agent_a": {
+        "core.py": "from .inputs import normalize\n\nclass Engine:\n    def offset(self, x):\n        return normalize(x)\n",
+        "inputs.py": "def normalize(x):\n    return x - 5\n",
+        "outputs.py": ""
+      },
+      "agent_b": {
+        "core.py": "from .outputs import finish\n\nclass Engine:\n    def offset(self, x):\n        return finish(x)\n",
+        "inputs.py": "",
+        "outputs.py": "def finish(x):\n    return abs(x)\n"
+      },
+      "base": {
+        "core.py": "class Engine:\n    def offset(self, x):\n        return x\n",
+        "inputs.py": "",
+        "outputs.py": ""
+      },
+      "id": "e91492b9d968",
+      "task_a": "Add inputs.normalize(x) returning x - 5. Use it before Engine.offset computes.",
+      "task_b": "Add outputs.finish(x) returning abs(x). Apply it to the output of Engine.offset."
+    },
+    {
+      "agent_a": {
+        "audit.py": "",
+        "core.py": "def compute_balance(x):\n    return x\n"
+      },
+      "agent_b": {
+        "audit.py": "from .core import balance\n\ndef report(x):\n    return balance(x)\n",
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "base": {
+        "audit.py": "",
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "id": "f082e83418f3",
+      "task_a": "Rename balance to compute_balance, removing the old API.",
+      "task_b": "Expose audit.report(x) delegating to the core balance operation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def rank(x):\n    return min(x, 2)\n"
+      },
+      "agent_b": {
+        "core.py": "def rank(x):\n    return -x\n"
+      },
+      "base": {
+        "core.py": "def rank(x):\n    return x\n"
+      },
+      "id": "f31fba1894ed",
+      "task_a": "Transform the result y of rank using min(y, 2).",
+      "task_b": "Apply -x to input x before the existing rank calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def compute_price(x):\n    return x\n"
+      },
+      "agent_b": {
+        "core.py": "def price(x):\n    return x + 4\n"
+      },
+      "base": {
+        "core.py": "def price(x):\n    return x\n"
+      },
+      "id": "f581c26969a3",
+      "task_a": "Remove price and expose its behavior only as compute_price.",
+      "task_b": "Apply x + 4 to input x before the existing price calculation."
+    },
+    {
+      "agent_a": {
+        "core.py": "def balance(x, bias=3):\n    return x + bias\n"
+      },
+      "agent_b": {
+        "core.py": "def balance(x, factor=2):\n    return x * factor\n"
+      },
+      "base": {
+        "core.py": "def balance(x):\n    return x\n"
+      },
+      "id": "fad2494010d7",
+      "task_a": "Add optional input bias=3 to balance before calculation.",
+      "task_b": "Add optional output factor=2 to balance after calculation."
+    }
+  ]
+}

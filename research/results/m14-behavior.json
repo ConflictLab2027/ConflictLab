@@ -1,0 +1,444 @@
+{
+  "approval": "single use, eight reviewed archived responses only",
+  "archive_sha256": "dd5f4701c74d9173fac95ceb2aa6a7d487f31d46e5f0a7f30fb9a3c540478f00",
+  "checks": {
+    "6d309fd33585/42/ast_assisted": {
+      "task_a": "passed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "6d309fd33585/42/slm_only": {
+      "task_a": "failed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "6d309fd33585/43/ast_assisted": {
+      "task_a": "passed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "6d309fd33585/43/slm_only": {
+      "task_a": "failed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "c0e03e14de96/42/ast_assisted": {
+      "task_a": "passed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "c0e03e14de96/42/slm_only": {
+      "task_a": "passed",
+      "task_b": "passed",
+      "tasks": "passed"
+    },
+    "c0e03e14de96/43/ast_assisted": {
+      "task_a": "passed",
+      "task_b": "failed",
+      "tasks": "failed"
+    },
+    "c0e03e14de96/43/slm_only": {
+      "task_a": "passed",
+      "task_b": "passed",
+      "tasks": "passed"
+    }
+  },
+  "cleanup_verified": true,
+  "ended_at": "2026-12-15T12:49:30.762073+00:00",
+  "events": [
+    {
+      "approved_at": "2026-12-15T12:49:16.964046+00:00",
+      "finished_at": "2026-12-15T12:49:18.266205+00:00",
+      "inspection": {
+        "container_id": "c6b802cf99a7e30025ad8983f5613a1deea30ab3fb892d51a0472ca953c9c8e9",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "6d309fd33585/42/slm_only",
+      "removed": true,
+      "response_sha256": "89520140ec3ea6d6ac7063cd91251d40baf5bb87a569dfdf1983ec50b0c99810",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:4: in test_tasks\n    assert price(-3) == 2\nE   assert -3 == 2\nE    +  where -3 = price(-3)\n_________________________________ test_task_a __________________________________\ncase/test_solution.py:9: in test_task_a\n    assert price(-4) == 0\nE   assert -4 == 0\nE    +  where -4 = price(-4)\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:14: in test_task_b\n    assert price(1) - price(0) == 2\nE   assert (1 - 0) == 2\nE    +  where 1 = price(1)\nE    +  and   0 = price(0)\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - assert -3 == 2\nFAILED case/test_solution.py::test_task_a - assert -4 == 0\nFAILED case/test_solution.py::test_task_b - assert (1 - 0) == 2\n3 failed in 0.02s\n",
+        "seconds": 1.859,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "failed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:16.405159+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:18.999598+00:00",
+      "finished_at": "2026-12-15T12:49:19.990888+00:00",
+      "inspection": {
+        "container_id": "34de645f928b55f33473e3ba2449e516c9ed5474a40514835a4ba7e14c8005d9",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "6d309fd33585/42/ast_assisted",
+      "removed": true,
+      "response_sha256": "6b15fb1d5b384eecf7a2396b6e3115c064a8e5736caf51f6f04591a8b149ce9b",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "F.F                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:4: in test_tasks\n    assert price(-3) == 2\nE   assert 1 == 2\nE    +  where 1 = price(-3)\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:14: in test_task_b\n    assert price(1) - price(0) == 2\nE   assert (5 - 4) == 2\nE    +  where 5 = price(1)\nE    +  and   4 = price(0)\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - assert 1 == 2\nFAILED case/test_solution.py::test_task_b - assert (5 - 4) == 2\n2 failed, 1 passed in 0.02s\n",
+        "seconds": 1.546,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:18.453562+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:20.683673+00:00",
+      "finished_at": "2026-12-15T12:49:21.733967+00:00",
+      "inspection": {
+        "container_id": "70dacf2aadbfc532f5e3ddd21f6b281ac05556c55840d4281cfbfec16b64200f",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "6d309fd33585/43/ast_assisted",
+      "removed": true,
+      "response_sha256": "6b15fb1d5b384eecf7a2396b6e3115c064a8e5736caf51f6f04591a8b149ce9b",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "F.F                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:4: in test_tasks\n    assert price(-3) == 2\nE   assert 1 == 2\nE    +  where 1 = price(-3)\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:14: in test_task_b\n    assert price(1) - price(0) == 2\nE   assert (5 - 4) == 2\nE    +  where 5 = price(1)\nE    +  and   4 = price(0)\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - assert 1 == 2\nFAILED case/test_solution.py::test_task_b - assert (5 - 4) == 2\n2 failed, 1 passed in 0.02s\n",
+        "seconds": 1.547,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:20.178526+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:22.481385+00:00",
+      "finished_at": "2026-12-15T12:49:23.483744+00:00",
+      "inspection": {
+        "container_id": "8a247170f7b4fd295d43286c68d448266163a4112b2de3aaedcc19425fec1ce3",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "6d309fd33585/43/slm_only",
+      "removed": true,
+      "response_sha256": "89520140ec3ea6d6ac7063cd91251d40baf5bb87a569dfdf1983ec50b0c99810",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:4: in test_tasks\n    assert price(-3) == 2\nE   assert -3 == 2\nE    +  where -3 = price(-3)\n_________________________________ test_task_a __________________________________\ncase/test_solution.py:9: in test_task_a\n    assert price(-4) == 0\nE   assert -4 == 0\nE    +  where -4 = price(-4)\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:14: in test_task_b\n    assert price(1) - price(0) == 2\nE   assert (1 - 0) == 2\nE    +  where 1 = price(1)\nE    +  and   0 = price(0)\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - assert -3 == 2\nFAILED case/test_solution.py::test_task_a - assert -4 == 0\nFAILED case/test_solution.py::test_task_b - assert (1 - 0) == 2\n3 failed in 0.02s\n",
+        "seconds": 1.563,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "failed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:21.919806+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:24.214152+00:00",
+      "finished_at": "2026-12-15T12:49:25.262909+00:00",
+      "inspection": {
+        "container_id": "db2bee69fcda7d4ad4d79e2e70e4075640a6fbbf8b642042ff065861f64d8b79",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "c0e03e14de96/42/ast_assisted",
+      "removed": true,
+      "response_sha256": "3ed56f1af7d957159e41d4965e59abfbba80abc663696fa94b8bc2bba4bc1937",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "F.F                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:6: in test_tasks\n    assert audit.report(-3) == -3\n           ^^^^^^^^^^^^\nE   AttributeError: module 'case.audit' has no attribute 'report'\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:17: in test_task_b\n    assert audit.report(-1) == -1\n           ^^^^^^^^^^^^\nE   AttributeError: module 'case.audit' has no attribute 'report'\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - AttributeError: module 'case.audit...\nFAILED case/test_solution.py::test_task_b - AttributeError: module 'case.audi...\n2 failed, 1 passed in 0.02s\n",
+        "seconds": 1.594,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:23.669646+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:25.941913+00:00",
+      "finished_at": "2026-12-15T12:49:26.873770+00:00",
+      "inspection": {
+        "container_id": "f3ba31cfca73a01cfcaceec89c0966d22e967d4357c245440ab2eec85abba69b",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "c0e03e14de96/42/slm_only",
+      "removed": true,
+      "response_sha256": "bb686ddff35b08a5abce5180135629f3b08a12e2f0b018b366d7236c35bcc190",
+      "result": {
+        "errors": "",
+        "exit": 0,
+        "output": "...                                                                      [100%]\n3 passed in 0.01s\n",
+        "seconds": 1.421,
+        "status": "passed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "passed",
+          "case/test_solution.py::test_tasks": "passed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:25.446997+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:27.601898+00:00",
+      "finished_at": "2026-12-15T12:49:28.601926+00:00",
+      "inspection": {
+        "container_id": "8b5e376a511dc0e8e6017d1527d31ff532670c0457e17a01242a8e8e5b91a638",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "c0e03e14de96/43/slm_only",
+      "removed": true,
+      "response_sha256": "bb686ddff35b08a5abce5180135629f3b08a12e2f0b018b366d7236c35bcc190",
+      "result": {
+        "errors": "",
+        "exit": 0,
+        "output": "...                                                                      [100%]\n3 passed in 0.01s\n",
+        "seconds": 1.547,
+        "status": "passed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "passed",
+          "case/test_solution.py::test_tasks": "passed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:27.060067+00:00"
+    },
+    {
+      "approved_at": "2026-12-15T12:49:29.328657+00:00",
+      "finished_at": "2026-12-15T12:49:30.389438+00:00",
+      "inspection": {
+        "container_id": "e7c6a42e87a5e407a40597ea11c765b630808cc152e606ebf6120089325a39cf",
+        "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9",
+        "limits": {
+          "Binds": null,
+          "CapDrop": [
+            "ALL"
+          ],
+          "Devices": [],
+          "Memory": 536870912,
+          "MemorySwap": 536870912,
+          "NanoCpus": 1000000000,
+          "NetworkMode": "none",
+          "PidsLimit": 64,
+          "Privileged": false,
+          "ReadonlyRootfs": true,
+          "SecurityOpt": [
+            "no-new-privileges:true"
+          ],
+          "Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=32m,mode=1777",
+            "/work": "rw,nosuid,nodev,noexec,size=32m,uid=65532,gid=65532,mode=0700"
+          }
+        },
+        "mounts": [],
+        "runner_sha256": "efdf38021fc105cd4c8ca913f388c62af35ad01ca0ac82d2867356b87366a715",
+        "user": "65532:65532"
+      },
+      "key": "c0e03e14de96/43/ast_assisted",
+      "removed": true,
+      "response_sha256": "3ed56f1af7d957159e41d4965e59abfbba80abc663696fa94b8bc2bba4bc1937",
+      "result": {
+        "errors": "",
+        "exit": 1,
+        "output": "F.F                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_tasks __________________________________\ncase/test_solution.py:6: in test_tasks\n    assert audit.report(-3) == -3\n           ^^^^^^^^^^^^\nE   AttributeError: module 'case.audit' has no attribute 'report'\n_________________________________ test_task_b __________________________________\ncase/test_solution.py:17: in test_task_b\n    assert audit.report(-1) == -1\n           ^^^^^^^^^^^^\nE   AttributeError: module 'case.audit' has no attribute 'report'\n=========================== short test summary info ============================\nFAILED case/test_solution.py::test_tasks - AttributeError: module 'case.audit...\nFAILED case/test_solution.py::test_task_b - AttributeError: module 'case.audi...\n2 failed, 1 passed in 0.02s\n",
+        "seconds": 1.594,
+        "status": "failed",
+        "tests": {
+          "case/test_solution.py::test_task_a": "passed",
+          "case/test_solution.py::test_task_b": "failed",
+          "case/test_solution.py::test_tasks": "failed"
+        }
+      },
+      "started_at": "2026-12-15T12:49:28.789574+00:00"
+    }
+  ],
+  "execution_errors": [],
+  "schema": "conflictlab.m14.behavior.v1",
+  "security_violations": [],
+  "started_at": "2026-12-15T12:49:16.208049+00:00",
+  "suite": {
+    "6d309fd33585": "from .core import price\n\ndef test_tasks():\n    assert price(-3) == 2\n    assert price(6) == 20\n\n\ndef test_task_a():\n    assert price(-4) == 0\n    assert price(0) != 0\n\n\ndef test_task_b():\n    assert price(1) - price(0) == 2\n    assert price(4) - price(2) == 4\n",
+    "c0e03e14de96": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'price')\n    assert core.compute_price(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n\n\ndef test_task_a():\n    assert not hasattr(core, 'price')\n    assert core.compute_price(-1) == -1\n    assert core.compute_price(12) == 12\n\n\ndef test_task_b():\n    assert audit.report(-1) == -1\n    assert audit.report(12) == 12\n"
+  },
+  "timeout_seconds": 20,
+  "timeouts": []
+}

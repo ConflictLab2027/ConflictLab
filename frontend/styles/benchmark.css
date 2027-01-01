@@ -1,0 +1,13 @@
+#benchmark { overflow-wrap: anywhere; }
+#benchmark [hidden] { display: none; }
+#benchmark form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 18px 0 10px; }
+#benchmark label { display: grid; gap: 5px; min-width: 0; font-size: var(--font-sm); font-weight: 600; }
+#benchmark select { min-width: 0; max-width: 100%; }
+#benchmark input { width: 8rem; }
+#benchmark p, #benchmark span { font-size: var(--font-sm); line-height: 1.6; margin: 8px 0; }
+#benchmark .bm-scroll, #benchmark pre { overflow: auto; max-height: 24rem; margin: 16px 0; }
+#benchmark table { white-space: nowrap; }
+#benchmark td button, #benchmark summary { cursor: pointer; color: var(--primary); }
+#benchmark td button { font-family: var(--font-mono); border: 0; background: transparent; }
+#benchmark pre { padding: 14px; background: var(--bg-secondary); white-space: pre-wrap; }
+#bm-status { font-weight: 600; }

@@ -1,0 +1,18 @@
+#merge-manager { overflow-wrap: anywhere; }
+#merge-manager .mm-card { margin: 16px 0; padding: 20px; }
+#merge-manager .mm-card > * + *, #mm-history > * + * { margin-top: 14px; }
+#merge-manager .mm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+#merge-manager .mm-row h2 { margin-right: auto; }
+#merge-manager label { display: block; font-weight: 600; }
+#merge-manager summary { color: var(--primary); font-weight: 600; cursor: pointer; }
+#merge-manager p, #merge-manager label, #merge-manager summary, #mm-status {
+    font-size: var(--font-sm); line-height: 1.6;
+}
+#merge-manager [hidden] { display: none; }
+#merge-manager .mm-alert { background: var(--warning-bg); color: var(--warning); padding: 12px; }
+#merge-manager pre, #mm-criteria { font: 13px/1.6 var(--font-mono); }
+#merge-manager pre {
+    padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    white-space: pre-wrap; max-height: 21rem; background: var(--bg-secondary); overflow: auto;
+}
+@media(max-width: 980px) { #merge-manager .dashboard-heading { flex-wrap: wrap; gap: 10px; } }

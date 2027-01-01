@@ -1,0 +1,1542 @@
+{
+  "behavior": {
+    "cleanup_verified": true,
+    "containers": 8,
+    "elapsed_seconds": 14.554024,
+    "execution_errors": 0,
+    "security_violations": 0,
+    "timeout_seconds": 20,
+    "timeouts": 0
+  },
+  "correctness": {
+    "ast": 10,
+    "both": 50
+  },
+  "decisions": [
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "03d8f2d55041",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "0401294a90fc",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "060bf9c5eefa",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "063dfd17d94d",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "0e8077aded61",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "124ca27b397e",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "125cd8e7eba3",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "187b53f9dadb",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "1c469159bde5",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "1cd5297d2b51",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "1d17126d86ec",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "2bb4d94da094",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "35168fbfa9bd",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "4198d817d16e",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "452cfae73013",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "4b6aa76b89ba",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "4d189fa3d774",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "4fcbba1ee7d8",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "50f33c04f385",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "521c6b5871d0",
+      "label": "compatible"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "5c4d7fb1aaf9",
+      "label": "compatible"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "60cdde1f5ee9",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "6891e23e82e5",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "68992b2d34ed",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "6d309fd33585",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "6f0236235a60",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "746c04c8c854",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "8468cfa3a851",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "89e33dac1776",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "8dcc74455d19",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "8fffd764f0fd",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "90fd6dfe319c",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "9597750b7189",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "97c30ca3608c",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "a496b39733fe",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "a882336d6d07",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "a8d3fb091e83",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "ac622279c5a4",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "b19d27eff793",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "b272d8e71c42",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "b50cc2692404",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "bbcc7bbe82ba",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "bc066f7d82aa",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "c0dc18418506",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "c0e03e14de96",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "ca8188536c34",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "d143e139ac12",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "d9e7cb2194ad",
+      "label": "conflict"
+    },
+    {
+      "ast": "compatible",
+      "ast_variable": false,
+      "family": "independent",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "db509bd3a121",
+      "label": "compatible"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "dba149d5677a",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "dd2f695e2bfd",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "df402baeaf07",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "e2ca77fba7f2",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "e384423a137a",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "e525173079bd",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "multi_file_class",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "e91492b9d968",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "dependency",
+      "git": "compatible",
+      "git_variable": false,
+      "id": "f082e83418f3",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "same_function",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "f31fba1894ed",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "delete_modify",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "f581c26969a3",
+      "label": "conflict"
+    },
+    {
+      "ast": "conflict",
+      "ast_variable": false,
+      "family": "signature",
+      "git": "conflict",
+      "git_variable": false,
+      "id": "fad2494010d7",
+      "label": "conflict"
+    }
+  ],
+  "detection": {
+    "ast": {
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        0.93982814785791,
+        1
+      ],
+      "cases": 60,
+      "classified": 60,
+      "coverage": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 10,
+      "tp": 50,
+      "unknown": 0,
+      "variable": 0
+    },
+    "git": {
+      "accuracy": 0.8333333333333334,
+      "accuracy_ci95": [
+        0.7196838683638547,
+        0.9068682302080855
+      ],
+      "cases": 60,
+      "classified": 60,
+      "coverage": 1.0,
+      "f1": 0.8888888888888888,
+      "fn": 10,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "tn": 10,
+      "tp": 40,
+      "unknown": 0,
+      "variable": 0
+    }
+  },
+  "families": {
+    "delete_modify": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        },
+        "slm_only": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        }
+      }
+    },
+    "dependency": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 0.0,
+          "accuracy_ci95": [
+            0,
+            0.2775327998628892
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 0.0,
+          "fn": 10,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 0,
+          "tp": 0,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 2,
+          "both": 0.0,
+          "cases": 1,
+          "evaluated": 2,
+          "latency_seconds": {
+            "maximum": 0.524,
+            "mean": 0.51,
+            "median": 0.51,
+            "minimum": 0.496,
+            "n": 2,
+            "sd": 0.019798989873223347
+          },
+          "matched_case_rates": {
+            "maximum": 0,
+            "mean": 0,
+            "median": 0,
+            "minimum": 0,
+            "n": 1,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": 2,
+          "static_rate": 0.0,
+          "statuses": {
+            "different_ast": 2
+          },
+          "success_rate": 0.0,
+          "successes": 0,
+          "task_a": 1.0,
+          "task_b": 0.0,
+          "test_pass_rate": 0.3333333333333333,
+          "tests": 6
+        },
+        "slm_only": {
+          "attempts": 2,
+          "both": 1.0,
+          "cases": 1,
+          "evaluated": 2,
+          "latency_seconds": {
+            "maximum": 0.694,
+            "mean": 0.6924999999999999,
+            "median": 0.6924999999999999,
+            "minimum": 0.691,
+            "n": 2,
+            "sd": 0.0021213203435596446
+          },
+          "matched_case_rates": {
+            "maximum": 1,
+            "mean": 1,
+            "median": 1,
+            "minimum": 1,
+            "n": 1,
+            "sd": null
+          },
+          "matches": 2,
+          "passed": 6,
+          "static_rate": 1.0,
+          "statuses": {
+            "same_ast": 2
+          },
+          "success_rate": 1.0,
+          "successes": 2,
+          "task_a": 1.0,
+          "task_b": 1.0,
+          "test_pass_rate": 1.0,
+          "tests": 6
+        }
+      }
+    },
+    "independent": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 10,
+          "tp": 0,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 10,
+          "tp": 0,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        },
+        "slm_only": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        }
+      }
+    },
+    "multi_file_class": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        },
+        "slm_only": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        }
+      }
+    },
+    "same_function": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 2,
+          "both": 0.0,
+          "cases": 1,
+          "evaluated": 2,
+          "latency_seconds": {
+            "maximum": 0.405,
+            "mean": 0.399,
+            "median": 0.399,
+            "minimum": 0.393,
+            "n": 2,
+            "sd": 0.008485281374238578
+          },
+          "matched_case_rates": {
+            "maximum": 0,
+            "mean": 0,
+            "median": 0,
+            "minimum": 0,
+            "n": 1,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": 2,
+          "static_rate": 0.0,
+          "statuses": {
+            "different_ast": 2
+          },
+          "success_rate": 0.0,
+          "successes": 0,
+          "task_a": 1.0,
+          "task_b": 0.0,
+          "test_pass_rate": 0.3333333333333333,
+          "tests": 6
+        },
+        "slm_only": {
+          "attempts": 2,
+          "both": 0.0,
+          "cases": 1,
+          "evaluated": 2,
+          "latency_seconds": {
+            "maximum": 4.519,
+            "mean": 2.4445,
+            "median": 2.4445,
+            "minimum": 0.37,
+            "n": 2,
+            "sd": 2.933786035142986
+          },
+          "matched_case_rates": {
+            "maximum": 0,
+            "mean": 0,
+            "median": 0,
+            "minimum": 0,
+            "n": 1,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": 0,
+          "static_rate": 0.0,
+          "statuses": {
+            "different_ast": 2
+          },
+          "success_rate": 0.0,
+          "successes": 0,
+          "task_a": 0.0,
+          "task_b": 0.0,
+          "test_pass_rate": 0.0,
+          "tests": 6
+        }
+      }
+    },
+    "signature": {
+      "detection": {
+        "ast": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        },
+        "git": {
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371106,
+            1
+          ],
+          "cases": 10,
+          "classified": 10,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 10,
+          "unknown": 0,
+          "variable": 0
+        }
+      },
+      "resolution": {
+        "ast_assisted": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        },
+        "slm_only": {
+          "attempts": 0,
+          "both": null,
+          "cases": 0,
+          "evaluated": 0,
+          "latency_seconds": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matched_case_rates": {
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "n": 0,
+            "sd": null
+          },
+          "matches": 0,
+          "passed": null,
+          "static_rate": null,
+          "statuses": {},
+          "success_rate": null,
+          "successes": null,
+          "task_a": null,
+          "task_b": null,
+          "test_pass_rate": null,
+          "tests": null
+        }
+      }
+    }
+  },
+  "freeze_sha256": "7824cff9b0564e54e74714cbad6390da61f5418613eb0221d4508a42ca75216a",
+  "human_sign_off": "pending",
+  "latency_seconds": {
+    "ast": {
+      "maximum": 0.016558199999053613,
+      "mean": 0.0032285875000980014,
+      "median": 0.002545549999922514,
+      "minimum": 0.0016525000010005897,
+      "n": 120,
+      "sd": 0.0018203684836123723
+    },
+    "git": {
+      "maximum": 0.07925080000131857,
+      "mean": 0.03953660166663819,
+      "median": 0.049210199999834,
+      "minimum": 3.499999365885742e-06,
+      "n": 120,
+      "sd": 0.02383988124991655
+    }
+  },
+  "outcomes": [
+    {
+      "failed": [
+        "task_a",
+        "task_b",
+        "tasks"
+      ],
+      "family": "same_function",
+      "id": "6d309fd33585",
+      "match": false,
+      "method": "slm_only",
+      "passed": 0,
+      "reason": "The original identity function retained neither requested change.",
+      "seconds": 4.519,
+      "seed": 42,
+      "status": "different_ast",
+      "success": false,
+      "task_a": false,
+      "task_b": false,
+      "tests": 3
+    },
+    {
+      "failed": [
+        "task_b",
+        "tasks"
+      ],
+      "family": "same_function",
+      "id": "6d309fd33585",
+      "match": false,
+      "method": "ast_assisted",
+      "passed": 1,
+      "reason": "The input shift survived. The output was not doubled.",
+      "seconds": 0.405,
+      "seed": 42,
+      "status": "different_ast",
+      "success": false,
+      "task_a": true,
+      "task_b": false,
+      "tests": 3
+    },
+    {
+      "failed": [
+        "task_b",
+        "tasks"
+      ],
+      "family": "same_function",
+      "id": "6d309fd33585",
+      "match": false,
+      "method": "ast_assisted",
+      "passed": 1,
+      "reason": "The input shift survived. The output was not doubled.",
+      "seconds": 0.393,
+      "seed": 43,
+      "status": "different_ast",
+      "success": false,
+      "task_a": true,
+      "task_b": false,
+      "tests": 3
+    },
+    {
+      "failed": [
+        "task_a",
+        "task_b",
+        "tasks"
+      ],
+      "family": "same_function",
+      "id": "6d309fd33585",
+      "match": false,
+      "method": "slm_only",
+      "passed": 0,
+      "reason": "The original identity function retained neither requested change.",
+      "seconds": 0.37,
+      "seed": 43,
+      "status": "different_ast",
+      "success": false,
+      "task_a": false,
+      "task_b": false,
+      "tests": 3
+    },
+    {
+      "failed": [
+        "task_b",
+        "tasks"
+      ],
+      "family": "dependency",
+      "id": "c0e03e14de96",
+      "match": false,
+      "method": "ast_assisted",
+      "passed": 1,
+      "reason": "The provider was renamed, but audit.report is missing (AttributeError).",
+      "seconds": 0.524,
+      "seed": 42,
+      "status": "different_ast",
+      "success": false,
+      "task_a": true,
+      "task_b": false,
+      "tests": 3
+    },
+    {
+      "failed": [],
+      "family": "dependency",
+      "id": "c0e03e14de96",
+      "match": true,
+      "method": "slm_only",
+      "passed": 3,
+      "reason": "",
+      "seconds": 0.691,
+      "seed": 42,
+      "status": "same_ast",
+      "success": true,
+      "task_a": true,
+      "task_b": true,
+      "tests": 3
+    },
+    {
+      "failed": [],
+      "family": "dependency",
+      "id": "c0e03e14de96",
+      "match": true,
+      "method": "slm_only",
+      "passed": 3,
+      "reason": "",
+      "seconds": 0.694,
+      "seed": 43,
+      "status": "same_ast",
+      "success": true,
+      "task_a": true,
+      "task_b": true,
+      "tests": 3
+    },
+    {
+      "failed": [
+        "task_b",
+        "tasks"
+      ],
+      "family": "dependency",
+      "id": "c0e03e14de96",
+      "match": false,
+      "method": "ast_assisted",
+      "passed": 1,
+      "reason": "The provider was renamed, but audit.report is missing (AttributeError).",
+      "seconds": 0.496,
+      "seed": 43,
+      "status": "different_ast",
+      "success": false,
+      "task_a": true,
+      "task_b": false,
+      "tests": 3
+    }
+  ],
+  "resolution": {
+    "ast_assisted": {
+      "attempts": 4,
+      "both": 0.0,
+      "cases": 2,
+      "evaluated": 4,
+      "latency_seconds": {
+        "maximum": 0.524,
+        "mean": 0.4545,
+        "median": 0.4505,
+        "minimum": 0.393,
+        "n": 4,
+        "sd": 0.06528144197753805
+      },
+      "matched_case_rates": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "minimum": 0,
+        "n": 2,
+        "sd": 0.0
+      },
+      "matches": 0,
+      "passed": 4,
+      "static_rate": 0.0,
+      "statuses": {
+        "different_ast": 4
+      },
+      "success_rate": 0.0,
+      "successes": 0,
+      "task_a": 1.0,
+      "task_b": 0.0,
+      "test_pass_rate": 0.3333333333333333,
+      "tests": 12
+    },
+    "slm_only": {
+      "attempts": 4,
+      "both": 0.5,
+      "cases": 2,
+      "evaluated": 4,
+      "latency_seconds": {
+        "maximum": 4.519,
+        "mean": 1.5685,
+        "median": 0.6924999999999999,
+        "minimum": 0.37,
+        "n": 4,
+        "sd": 1.9728666959528716
+      },
+      "matched_case_rates": {
+        "maximum": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "minimum": 0,
+        "n": 2,
+        "sd": 0.7071067811865476
+      },
+      "matches": 2,
+      "passed": 6,
+      "static_rate": 0.5,
+      "statuses": {
+        "different_ast": 2,
+        "same_ast": 2
+      },
+      "success_rate": 0.5,
+      "successes": 2,
+      "task_a": 0.5,
+      "task_b": 0.5,
+      "test_pass_rate": 0.5,
+      "tests": 12
+    }
+  },
+  "resources": {
+    "detection": {
+      "cpu_seconds": 1.15625,
+      "host_cpu_percent_mean": 22.034615384615385,
+      "model_vram_bytes": null,
+      "peak_host_used_bytes": 15416078336,
+      "peak_rss_bytes": 53432320,
+      "run_id": "a849d5eadec24e59b8fe96a1919b5415",
+      "samples": 26,
+      "seconds": 5.663736100001188
+    },
+    "paired": {
+      "cpu_seconds": 0.34375,
+      "host_cpu_percent_mean": 27.36190476190476,
+      "model_vram_bytes": 2163568803,
+      "peak_host_used_bytes": 15406628864,
+      "peak_rss_bytes": 55676928,
+      "run_id": "322bdee59d584784aaf7136c5d835117",
+      "samples": 21,
+      "seconds": 4.536160699999527
+    }
+  },
+  "runs": {
+    "detection": {
+      "cases": 60,
+      "repeats": 2,
+      "run_id": "23f9f6da6cce4fb2838a4fe5d4a45955",
+      "seconds": 5.306263,
+      "trials": 120
+    },
+    "paired": {
+      "cases": 2,
+      "repeats": 2,
+      "run_id": "83cc0dc9171a4f9b8447395cc3edb367",
+      "seconds": 8.479794,
+      "trials": 4
+    }
+  },
+  "schema": "conflictlab.m14.v1",
+  "scope": "engineering pilot",
+  "source_sha256": {
+    "results/m13-detection.json": "e79abfce8291729ba8feac82003923ea8acf6fb090860cd987b77baa3da30b57",
+    "results/m13-paired.json": "dd5f4701c74d9173fac95ceb2aa6a7d487f31d46e5f0a7f30fb9a3c540478f00",
+    "results/m14-behavior.json": "ae04e82c73437a15f4d0e3511d87e1ae0b0f0c51db634a6198a22410fb165724",
+    "results/m14-profile.json": "80ace7cb4cc0343c737b19b7e08b5951df980de68103ea536830508170950705"
+  }
+}

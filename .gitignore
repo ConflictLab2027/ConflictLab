@@ -1,0 +1,127 @@
+
+# ==================================================
+# CONFLICT LAB - GIT IGNORE CONFIGURATION
+# ==================================================
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+credentials.json
+
+# PyCharm and other IDEs
+.idea/
+.vscode/
+*.iml
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Code analysis caches
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Application logs
+*.log
+*.log.*
+logs/*
+!logs/.gitkeep
+
+# Local application data
+data/*
+!data/.gitkeep
+
+# Local databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# AI models and weights
+models/
+.ollama/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Generated agent workspaces
+workspaces/original/*
+!workspaces/original/.gitkeep
+
+workspaces/agent_a/*
+!workspaces/agent_a/.gitkeep
+
+workspaces/agent_b/*
+!workspaces/agent_b/.gitkeep
+
+workspaces/resolution/*
+!workspaces/resolution/.gitkeep
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Frontend dependencies
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local research caches
+research/.cache/
+research/tmp/
+
+# Development inspection reports
+M05_INSPECTION.txt
+M05_PROMPT_INSPECTION.txt
+M05_REGRESSION_INSPECTION.txt
+
+# ==================================================
+# END OF GIT IGNORE CONFIGURATION
+# ==================================================

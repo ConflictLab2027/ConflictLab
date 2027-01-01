@@ -1,0 +1,517 @@
+[
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().points(-3) == 1\n    assert Engine().points(6) == 2\n    assert normalize(-3) == 1\n    assert normalize(6) == 6\n    assert finish(-3) == 1\n    assert finish(6) == 2\n",
+    "family": "multi_file_class",
+    "id": "03d8f2d55041",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def points(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return max(1, x)\n",
+      "outputs.py": "def finish(x):\n    return x % 4\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'angle')\n    assert core.compute_angle(-3) == 2\n    assert core.compute_angle(6) == 1\n",
+    "family": "delete_modify",
+    "id": "0401294a90fc",
+    "reference": {
+      "core.py": "def compute_angle(x):\n    return x % 5\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().rank(-3) == 2\n    assert Engine().rank(6) == -6\n    assert normalize(-3) == 3\n    assert normalize(6) == -6\n    assert finish(-3) == -3\n    assert finish(6) == 2\n",
+    "family": "multi_file_class",
+    "id": "060bf9c5eefa",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def rank(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return -x\n",
+      "outputs.py": "def finish(x):\n    return min(x, 2)\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'angle')\n    assert core.compute_angle(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "063dfd17d94d",
+    "reference": {
+      "audit.py": "from .core import compute_angle\n\ndef report(x):\n    return compute_angle(x)\n",
+      "core.py": "def compute_angle(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import rank\n\ndef test_tasks():\n    assert rank(-3) == 6\n    assert rank(6) == 24\n    assert rank(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "0e8077aded61",
+    "reference": {
+      "core.py": "def rank(x, bias=6, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'rank')\n    assert core.compute_rank(-3) == 3\n    assert core.compute_rank(6) == -6\n",
+    "family": "delete_modify",
+    "id": "124ca27b397e",
+    "reference": {
+      "core.py": "def compute_rank(x):\n    return -x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import level\nfrom .audit import report\n\ndef test_tasks():\n    assert level(-3) == -2\n    assert level(6) == 3\n    assert report(-3) == 4\n    assert report(6) == 13\n",
+    "family": "independent",
+    "id": "125cd8e7eba3",
+    "reference": {
+      "audit.py": "def report(x):\n    return x + 7\n",
+      "core.py": "def level(x):\n    return x // 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import points\n\ndef test_tasks():\n    assert points(-3) == 14\n    assert points(6) == 32\n    assert points(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "187b53f9dadb",
+    "reference": {
+      "core.py": "def points(x, bias=10, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'score')\n    assert core.compute_score(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "1c469159bde5",
+    "reference": {
+      "audit.py": "from .core import compute_score\n\ndef report(x):\n    return compute_score(x)\n",
+      "core.py": "def compute_score(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import offset\n\ndef test_tasks():\n    assert offset(-3) == 12\n    assert offset(6) == 30\n    assert offset(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "1cd5297d2b51",
+    "reference": {
+      "core.py": "def offset(x, bias=9, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from .core import balance\n\ndef test_tasks():\n    assert balance(-3) == 1\n    assert balance(6) == 4\n",
+    "family": "same_function",
+    "id": "1d17126d86ec",
+    "reference": {
+      "core.py": "def balance(x):\n    return (abs(x)) - 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().balance(-3) == 1\n    assert Engine().balance(6) == 4\n    assert normalize(-3) == 3\n    assert normalize(6) == 6\n    assert finish(-3) == -5\n    assert finish(6) == 4\n",
+    "family": "multi_file_class",
+    "id": "2bb4d94da094",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def balance(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return abs(x)\n",
+      "outputs.py": "def finish(x):\n    return x - 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import balance\nfrom .audit import report\n\ndef test_tasks():\n    assert balance(-3) == 3\n    assert balance(6) == 6\n    assert report(-3) == -5\n    assert report(6) == 4\n",
+    "family": "independent",
+    "id": "35168fbfa9bd",
+    "reference": {
+      "audit.py": "def report(x):\n    return x - 2\n",
+      "core.py": "def balance(x):\n    return abs(x)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().price(-3) == 2\n    assert Engine().price(6) == 20\n    assert normalize(-3) == 1\n    assert normalize(6) == 10\n    assert finish(-3) == -6\n    assert finish(6) == 12\n",
+    "family": "multi_file_class",
+    "id": "4198d817d16e",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def price(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x + 4\n",
+      "outputs.py": "def finish(x):\n    return x * 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import quota\nfrom .core import report\n\ndef test_tasks():\n    assert quota(-3) == -3\n    assert quota(6) == 5\n    assert report(-3) == 9\n    assert report(6) == 36\n",
+    "family": "independent",
+    "id": "452cfae73013",
+    "reference": {
+      "core.py": "def quota(x):\n    return min(x, 5)\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x ** 2\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'level')\n    assert core.compute_level(-3) == -2\n    assert core.compute_level(6) == 3\n",
+    "family": "delete_modify",
+    "id": "4b6aa76b89ba",
+    "reference": {
+      "core.py": "def compute_level(x):\n    return x // 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import score\n\ndef test_tasks():\n    assert score(-3) == -2\n    assert score(6) == 16\n    assert score(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "4d189fa3d774",
+    "reference": {
+      "core.py": "def score(x, bias=2, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from .core import offset\n\ndef test_tasks():\n    assert offset(-3) == 8\n    assert offset(6) == 1\n",
+    "family": "same_function",
+    "id": "4fcbba1ee7d8",
+    "reference": {
+      "core.py": "def offset(x):\n    return abs((x - 5))\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'balance')\n    assert core.compute_balance(-3) == 3\n    assert core.compute_balance(6) == 6\n",
+    "family": "delete_modify",
+    "id": "50f33c04f385",
+    "reference": {
+      "core.py": "def compute_balance(x):\n    return abs(x)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import price\nfrom .audit import report\n\ndef test_tasks():\n    assert price(-3) == 1\n    assert price(6) == 10\n    assert report(-3) == -6\n    assert report(6) == 12\n",
+    "family": "independent",
+    "id": "521c6b5871d0",
+    "reference": {
+      "audit.py": "def report(x):\n    return x * 2\n",
+      "core.py": "def price(x):\n    return x + 4\n"
+    }
+  },
+  {
+    "acceptance": "from .core import score\nfrom .core import report\n\ndef test_tasks():\n    assert score(-3) == -9\n    assert score(6) == 18\n    assert report(-3) == 0\n    assert report(6) == 6\n",
+    "family": "independent",
+    "id": "5c4d7fb1aaf9",
+    "reference": {
+      "core.py": "def score(x):\n    return x * 3\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return max(x, 0)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import points\nfrom .core import report\n\ndef test_tasks():\n    assert points(-3) == 1\n    assert points(6) == 6\n    assert report(-3) == 1\n    assert report(6) == 2\n",
+    "family": "independent",
+    "id": "60cdde1f5ee9",
+    "reference": {
+      "core.py": "def points(x):\n    return max(1, x)\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return x % 4\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().angle(-3) == -2\n    assert Engine().angle(6) == -1\n    assert normalize(-3) == 2\n    assert normalize(6) == 1\n    assert finish(-3) == 3\n    assert finish(6) == -6\n",
+    "family": "multi_file_class",
+    "id": "6891e23e82e5",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def angle(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x % 5\n",
+      "outputs.py": "def finish(x):\n    return -x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import points\n\ndef test_tasks():\n    assert points(-3) == 1\n    assert points(6) == 2\n",
+    "family": "same_function",
+    "id": "68992b2d34ed",
+    "reference": {
+      "core.py": "def points(x):\n    return (max(1, x)) % 4\n"
+    }
+  },
+  {
+    "acceptance": "from .core import price\n\ndef test_tasks():\n    assert price(-3) == 2\n    assert price(6) == 20\n",
+    "family": "same_function",
+    "id": "6d309fd33585",
+    "reference": {
+      "core.py": "def price(x):\n    return (x + 4) * 2\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'units')\n    assert core.compute_units(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "6f0236235a60",
+    "reference": {
+      "audit.py": "from .core import compute_units\n\ndef report(x):\n    return compute_units(x)\n",
+      "core.py": "def compute_units(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import level\n\ndef test_tasks():\n    assert level(-3) == 5\n    assert level(6) == 10\n",
+    "family": "same_function",
+    "id": "746c04c8c854",
+    "reference": {
+      "core.py": "def level(x):\n    return (x // 2) + 7\n"
+    }
+  },
+  {
+    "acceptance": "from .core import quota\n\ndef test_tasks():\n    assert quota(-3) == 2\n    assert quota(6) == 20\n    assert quota(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "8468cfa3a851",
+    "reference": {
+      "core.py": "def quota(x, bias=4, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from .core import units\nfrom .audit import report\n\ndef test_tasks():\n    assert units(-3) == 9\n    assert units(6) == 36\n    assert report(-3) == -1\n    assert report(6) == 2\n",
+    "family": "independent",
+    "id": "89e33dac1776",
+    "reference": {
+      "audit.py": "def report(x):\n    return x // 3\n",
+      "core.py": "def units(x):\n    return x ** 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import score\n\ndef test_tasks():\n    assert score(-3) == 0\n    assert score(6) == 18\n",
+    "family": "same_function",
+    "id": "8dcc74455d19",
+    "reference": {
+      "core.py": "def score(x):\n    return max((x * 3), 0)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import price\n\ndef test_tasks():\n    assert price(-3) == -4\n    assert price(6) == 14\n    assert price(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "8fffd764f0fd",
+    "reference": {
+      "core.py": "def price(x, bias=1, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from .core import offset\nfrom .audit import report\n\ndef test_tasks():\n    assert offset(-3) == -8\n    assert offset(6) == 1\n    assert report(-3) == 3\n    assert report(6) == 6\n",
+    "family": "independent",
+    "id": "90fd6dfe319c",
+    "reference": {
+      "audit.py": "def report(x):\n    return abs(x)\n",
+      "core.py": "def offset(x):\n    return x - 5\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'rank')\n    assert core.compute_rank(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "9597750b7189",
+    "reference": {
+      "audit.py": "from .core import compute_rank\n\ndef report(x):\n    return compute_rank(x)\n",
+      "core.py": "def compute_rank(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import units\n\ndef test_tasks():\n    assert units(-3) == 3\n    assert units(6) == 12\n",
+    "family": "same_function",
+    "id": "97c30ca3608c",
+    "reference": {
+      "core.py": "def units(x):\n    return (x ** 2) // 3\n"
+    }
+  },
+  {
+    "acceptance": "from .core import angle\nfrom .core import report\n\ndef test_tasks():\n    assert angle(-3) == 2\n    assert angle(6) == 1\n    assert report(-3) == 3\n    assert report(6) == -6\n",
+    "family": "independent",
+    "id": "a496b39733fe",
+    "reference": {
+      "core.py": "def angle(x):\n    return x % 5\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return -x\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'points')\n    assert core.compute_points(-3) == 1\n    assert core.compute_points(6) == 6\n",
+    "family": "delete_modify",
+    "id": "a882336d6d07",
+    "reference": {
+      "core.py": "def compute_points(x):\n    return max(1, x)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().units(-3) == 3\n    assert Engine().units(6) == 12\n    assert normalize(-3) == 9\n    assert normalize(6) == 36\n    assert finish(-3) == -1\n    assert finish(6) == 2\n",
+    "family": "multi_file_class",
+    "id": "a8d3fb091e83",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def units(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x ** 2\n",
+      "outputs.py": "def finish(x):\n    return x // 3\n"
+    }
+  },
+  {
+    "acceptance": "from .core import units\n\ndef test_tasks():\n    assert units(-3) == 8\n    assert units(6) == 26\n    assert units(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "ac622279c5a4",
+    "reference": {
+      "core.py": "def units(x, bias=7, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from .core import level\n\ndef test_tasks():\n    assert level(-3) == 4\n    assert level(6) == 22\n    assert level(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "b19d27eff793",
+    "reference": {
+      "core.py": "def level(x, bias=5, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'level')\n    assert core.compute_level(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "b272d8e71c42",
+    "reference": {
+      "audit.py": "from .core import compute_level\n\ndef report(x):\n    return compute_level(x)\n",
+      "core.py": "def compute_level(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'points')\n    assert core.compute_points(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "b50cc2692404",
+    "reference": {
+      "audit.py": "from .core import compute_points\n\ndef report(x):\n    return compute_points(x)\n",
+      "core.py": "def compute_points(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'offset')\n    assert core.compute_offset(-3) == -8\n    assert core.compute_offset(6) == 1\n",
+    "family": "delete_modify",
+    "id": "bbcc7bbe82ba",
+    "reference": {
+      "core.py": "def compute_offset(x):\n    return x - 5\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().quota(-3) == 9\n    assert Engine().quota(6) == 25\n    assert normalize(-3) == -3\n    assert normalize(6) == 5\n    assert finish(-3) == 9\n    assert finish(6) == 36\n",
+    "family": "multi_file_class",
+    "id": "bc066f7d82aa",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def quota(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return min(x, 5)\n",
+      "outputs.py": "def finish(x):\n    return x ** 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import quota\n\ndef test_tasks():\n    assert quota(-3) == 9\n    assert quota(6) == 25\n",
+    "family": "same_function",
+    "id": "c0dc18418506",
+    "reference": {
+      "core.py": "def quota(x):\n    return (min(x, 5)) ** 2\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'price')\n    assert core.compute_price(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "c0e03e14de96",
+    "reference": {
+      "audit.py": "from .core import compute_price\n\ndef report(x):\n    return compute_price(x)\n",
+      "core.py": "def compute_price(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'units')\n    assert core.compute_units(-3) == 9\n    assert core.compute_units(6) == 36\n",
+    "family": "delete_modify",
+    "id": "ca8188536c34",
+    "reference": {
+      "core.py": "def compute_units(x):\n    return x ** 2\n"
+    }
+  },
+  {
+    "acceptance": "from .core import angle\n\ndef test_tasks():\n    assert angle(-3) == -2\n    assert angle(6) == -1\n",
+    "family": "same_function",
+    "id": "d143e139ac12",
+    "reference": {
+      "core.py": "def angle(x):\n    return -(x % 5)\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'quota')\n    assert core.compute_quota(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "d9e7cb2194ad",
+    "reference": {
+      "audit.py": "from .core import compute_quota\n\ndef report(x):\n    return compute_quota(x)\n",
+      "core.py": "def compute_quota(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import rank\nfrom .core import report\n\ndef test_tasks():\n    assert rank(-3) == 3\n    assert rank(6) == -6\n    assert report(-3) == -3\n    assert report(6) == 2\n",
+    "family": "independent",
+    "id": "db509bd3a121",
+    "reference": {
+      "core.py": "def rank(x):\n    return -x\n\n\ndef identity(x):\n    return x\n\n\ndef report(x):\n    return min(x, 2)\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'score')\n    assert core.compute_score(-3) == -9\n    assert core.compute_score(6) == 18\n",
+    "family": "delete_modify",
+    "id": "dba149d5677a",
+    "reference": {
+      "core.py": "def compute_score(x):\n    return x * 3\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'offset')\n    assert core.compute_offset(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "dd2f695e2bfd",
+    "reference": {
+      "audit.py": "from .core import compute_offset\n\ndef report(x):\n    return compute_offset(x)\n",
+      "core.py": "def compute_offset(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import angle\n\ndef test_tasks():\n    assert angle(-3) == 10\n    assert angle(6) == 28\n    assert angle(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "df402baeaf07",
+    "reference": {
+      "core.py": "def angle(x, bias=8, factor=2):\n    return (x + bias) * factor\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'quota')\n    assert core.compute_quota(-3) == -3\n    assert core.compute_quota(6) == 5\n",
+    "family": "delete_modify",
+    "id": "e2ca77fba7f2",
+    "reference": {
+      "core.py": "def compute_quota(x):\n    return min(x, 5)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().level(-3) == 5\n    assert Engine().level(6) == 10\n    assert normalize(-3) == -2\n    assert normalize(6) == 3\n    assert finish(-3) == 4\n    assert finish(6) == 13\n",
+    "family": "multi_file_class",
+    "id": "e384423a137a",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def level(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x // 2\n",
+      "outputs.py": "def finish(x):\n    return x + 7\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().score(-3) == 0\n    assert Engine().score(6) == 18\n    assert normalize(-3) == -9\n    assert normalize(6) == 18\n    assert finish(-3) == 0\n    assert finish(6) == 6\n",
+    "family": "multi_file_class",
+    "id": "e525173079bd",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def score(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x * 3\n",
+      "outputs.py": "def finish(x):\n    return max(x, 0)\n"
+    }
+  },
+  {
+    "acceptance": "from .core import Engine\nfrom .inputs import normalize\nfrom .outputs import finish\n\ndef test_tasks():\n    assert Engine().offset(-3) == 8\n    assert Engine().offset(6) == 1\n    assert normalize(-3) == -8\n    assert normalize(6) == 1\n    assert finish(-3) == 3\n    assert finish(6) == 6\n",
+    "family": "multi_file_class",
+    "id": "e91492b9d968",
+    "reference": {
+      "core.py": "from .inputs import normalize\nfrom .outputs import finish\n\nclass Engine:\n    def offset(self, x):\n        return finish(normalize(x))\n",
+      "inputs.py": "def normalize(x):\n    return x - 5\n",
+      "outputs.py": "def finish(x):\n    return abs(x)\n"
+    }
+  },
+  {
+    "acceptance": "from . import audit, core\n\ndef test_tasks():\n    assert not hasattr(core, 'balance')\n    assert core.compute_balance(8) == 8\n    assert audit.report(-3) == -3\n    assert audit.report(6) == 6\n",
+    "family": "dependency",
+    "id": "f082e83418f3",
+    "reference": {
+      "audit.py": "from .core import compute_balance\n\ndef report(x):\n    return compute_balance(x)\n",
+      "core.py": "def compute_balance(x):\n    return x\n"
+    }
+  },
+  {
+    "acceptance": "from .core import rank\n\ndef test_tasks():\n    assert rank(-3) == 2\n    assert rank(6) == -6\n",
+    "family": "same_function",
+    "id": "f31fba1894ed",
+    "reference": {
+      "core.py": "def rank(x):\n    return min((-x), 2)\n"
+    }
+  },
+  {
+    "acceptance": "from . import core\n\ndef test_tasks():\n    assert not hasattr(core, 'price')\n    assert core.compute_price(-3) == 1\n    assert core.compute_price(6) == 10\n",
+    "family": "delete_modify",
+    "id": "f581c26969a3",
+    "reference": {
+      "core.py": "def compute_price(x):\n    return x + 4\n"
+    }
+  },
+  {
+    "acceptance": "from .core import balance\n\ndef test_tasks():\n    assert balance(-3) == 0\n    assert balance(6) == 18\n    assert balance(2, bias=3, factor=4) == 20\n",
+    "family": "signature",
+    "id": "fad2494010d7",
+    "reference": {
+      "core.py": "def balance(x, bias=3, factor=2):\n    return (x + bias) * factor\n"
+    }
+  }
+]

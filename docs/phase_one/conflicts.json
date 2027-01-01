@@ -1,0 +1,98 @@
+{
+  "schema": "conflictlab.conflicts.v1",
+  "project_id": 2,
+  "baseline_commit": "4d80fa4ca83b39ed1db9fa1f5422b39732223603",
+  "baseline_hash": "2b9e2d32b2e4df1f9eb3ca8628ed882a615e78ca012acc618d125c8ab93d0a70",
+  "identical_pairs": 0,
+  "issues": [],
+  "findings": [
+    {
+      "rule": "C08",
+      "title": "Variable conflict",
+      "severity": "medium",
+      "subject": "sample.py::value",
+      "explanation": "The agents changed the same assignment target differently.",
+      "agent_a": {
+        "path": "sample.py",
+        "kind": "variable",
+        "change": "modified",
+        "scope": "sample.py::",
+        "before": {
+          "name": "value",
+          "span": {
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 9
+          },
+          "fingerprint": "df56e6644707c308b1df32bae6fb4cafc9e90b1988223033dd58b1fdaf078d2e",
+          "site": "cf1958b18f70e89e2867a06a848df374cc986156127829898afc92d3c7248a34"
+        },
+        "after": {
+          "name": "value",
+          "span": {
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 10
+          },
+          "fingerprint": "a40c535df46337e948c5745fb01cc8cd603a8a279759e9930a6ae60b33144f74",
+          "site": "cf1958b18f70e89e2867a06a848df374cc986156127829898afc92d3c7248a34"
+        }
+      },
+      "agent_b": {
+        "path": "sample.py",
+        "kind": "variable",
+        "change": "modified",
+        "scope": "sample.py::",
+        "before": {
+          "name": "value",
+          "span": {
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 9
+          },
+          "fingerprint": "df56e6644707c308b1df32bae6fb4cafc9e90b1988223033dd58b1fdaf078d2e",
+          "site": "cf1958b18f70e89e2867a06a848df374cc986156127829898afc92d3c7248a34"
+        },
+        "after": {
+          "name": "value",
+          "span": {
+            "line": 1,
+            "column": 0,
+            "end_line": 1,
+            "end_column": 10
+          },
+          "fingerprint": "895e4df79bf49f339a77f5b1882670bf01ace07cb6e8763f8f31dae169b5735d",
+          "site": "cf1958b18f70e89e2867a06a848df374cc986156127829898afc92d3c7248a34"
+        }
+      },
+      "dependency": null,
+      "id": "091250b2aaaba4b716e6"
+    }
+  ],
+  "edges": [],
+  "status": "review",
+  "severity_counts": {
+    "medium": 1
+  },
+  "files": {
+    "agent_a": [
+      {
+        "path": "sample.py",
+        "status": "changed",
+        "baseline_sha256": "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+        "agent_sha256": "b1732a266368a5bc9b3741f488570158549b955147bd2bf4d76a2d8eb6abe823"
+      }
+    ],
+    "agent_b": [
+      {
+        "path": "sample.py",
+        "status": "changed",
+        "baseline_sha256": "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+        "agent_sha256": "5dd64d73e480e1d93188dfe68dc478c4a1733b0473d8a4b9f02d03d58c7cb468"
+      }
+    ]
+  }
+}

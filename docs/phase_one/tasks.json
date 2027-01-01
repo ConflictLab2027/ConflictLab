@@ -1,0 +1,36 @@
+[
+  {
+    "agent_name": "agent_a",
+    "instruction": "Modify only sample.py. Replace its single assignment with value = 12. Return exactly one modify edit with that line and no other code.",
+    "status": "completed",
+    "started_at": "2026-12-15 06:08:12",
+    "finished_at": "2026-12-15 06:08:16",
+    "model": "qwen2.5-coder:3b",
+    "application": "applied",
+    "metrics": {
+      "wall_time_seconds": 3.482,
+      "input_tokens": 404,
+      "output_tokens": 58,
+      "total_tokens": 462,
+      "request_attempts": 1,
+      "response_attempts": 1
+    }
+  },
+  {
+    "agent_name": "agent_b",
+    "instruction": "Modify only sample.py. Replace its single assignment with value = 27. Return exactly one modify edit with that line and no other code.",
+    "status": "completed",
+    "started_at": "2026-12-15 06:08:16",
+    "finished_at": "2026-12-15 06:08:16",
+    "model": "qwen2.5-coder:3b",
+    "application": "applied",
+    "metrics": {
+      "wall_time_seconds": 0.807,
+      "input_tokens": 404,
+      "output_tokens": 58,
+      "total_tokens": 462,
+      "request_attempts": 1,
+      "response_attempts": 1
+    }
+  }
+]

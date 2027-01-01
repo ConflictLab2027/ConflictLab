@@ -1,0 +1,60 @@
+03d8f2d55041	conflict	high	no	Engine.points has competing returns finish(x) and normalize(x), requiring composition as finish(normalize(x)).
+0401294a90fc	conflict	high	no	One edit removes angle in favor of compute_angle while the other changes angle to return x % 5.
+060bf9c5eefa	conflict	high	no	Engine.rank has competing returns finish(x) and normalize(x), requiring composition to apply min(-x, 2).
+063dfd17d94d	conflict	high	no	audit.report imports and calls angle, which the rename to compute_angle removes.
+0e8077aded61	conflict	high	no	rank assigns its second positional argument to factor=2 or bias=6 and replaces the same return expression.
+124ca27b397e	conflict	high	no	One edit changes rank to return -x while the other removes rank in favor of compute_rank.
+125cd8e7eba3	compatible	high	no	core.level returns x // 2 independently of audit.report returning x + 7.
+187b53f9dadb	conflict	high	no	points assigns its second positional argument to factor=2 or bias=10 and needs a combined return expression.
+1c469159bde5	conflict	high	no	audit.report imports and calls score, which the rename to compute_score removes.
+1cd5297d2b51	conflict	high	no	offset gives its second positional argument competing meanings bias=9 and factor=2, with different return expressions.
+1d17126d86ec	conflict	high	no	balance replaces the same return expression with abs(x) and x - 2, requiring a rewrite to abs(x) - 2.
+2bb4d94da094	conflict	high	no	Engine.balance replaces return x with either normalize(x) or finish(x), requiring a combined call.
+35168fbfa9bd	compatible	high	no	core.balance returns abs(x) independently of audit.report returning x - 2.
+4198d817d16e	conflict	high	no	Engine.price has competing returns normalize(x) and finish(x), requiring composition to double the adjusted input.
+452cfae73013	compatible	high	no	core.report squares x and core.quota caps x at 5 in separate independent functions.
+4b6aa76b89ba	conflict	high	no	One edit removes level in favor of compute_level while the other changes level to return x // 2.
+4d189fa3d774	conflict	high	no	score assigns its second positional argument to factor or bias and uses it for multiplication or addition despite equal defaults.
+4fcbba1ee7d8	conflict	high	no	offset replaces the same return expression with x - 5 and abs(x), requiring a rewrite to abs(x - 5).
+50f33c04f385	conflict	high	no	One edit removes balance in favor of compute_balance while the other changes balance to return abs(x).
+521c6b5871d0	compatible	high	no	core.price adds 4 independently of audit.report doubling its own input.
+5c4d7fb1aaf9	compatible	high	no	core.report clamps x at zero and core.score triples x in distinct independent functions.
+60cdde1f5ee9	compatible	high	no	core.report returns x % 4 and core.points returns max(1, x) in separate independent functions.
+6891e23e82e5	conflict	high	no	Engine.angle has competing returns finish(x) and normalize(x), requiring composition to negate the remainder.
+68992b2d34ed	conflict	high	no	points replaces the same return expression with x % 4 and max(1, x), requiring a combined expression.
+6d309fd33585	conflict	high	no	price replaces the same return expression with x + 4 and x * 2, requiring a rewrite to (x + 4) * 2.
+6f0236235a60	conflict	high	no	audit.report imports and calls units, which the rename to compute_units removes.
+746c04c8c854	conflict	high	no	level replaces the same return expression with x // 2 and x + 7, requiring a combined expression.
+8468cfa3a851	conflict	high	no	quota assigns its second positional argument to factor=2 or bias=4 and needs a combined return expression.
+89e33dac1776	compatible	high	no	core.units squares x independently of audit.report returning x // 3.
+8dcc74455d19	conflict	high	no	score has competing returns max(x, 0) and x * 3. Both transformations require a combined expression even though they commute.
+8fffd764f0fd	conflict	high	no	price assigns its second positional argument to bias=1 or factor=2 and replaces the same return expression.
+90fd6dfe319c	compatible	high	no	core.offset subtracts 5 independently of audit.report taking the absolute value.
+9597750b7189	conflict	high	no	audit.report imports and calls rank, which the rename to compute_rank removes.
+97c30ca3608c	conflict	high	no	units replaces the same return expression with x ** 2 and x // 3, requiring a rewrite to (x ** 2) // 3.
+a496b39733fe	compatible	high	no	core.report negates x and core.angle returns x % 5 in distinct independent functions.
+a882336d6d07	conflict	high	no	One edit changes points to return max(1, x) while the other removes points in favor of compute_points.
+a8d3fb091e83	conflict	high	no	Engine.units has competing returns normalize(x) and finish(x), requiring composition to divide the squared input.
+ac622279c5a4	conflict	high	no	units assigns its second positional argument to bias=7 or factor=2 and needs a combined return expression.
+b19d27eff793	conflict	high	no	level assigns its second positional argument to bias=5 or factor=2 and replaces the same return expression.
+b272d8e71c42	conflict	high	no	audit.report imports and calls level, which the rename to compute_level removes.
+b50cc2692404	conflict	high	no	audit.report imports and calls points, which the rename to compute_points removes.
+bbcc7bbe82ba	conflict	high	no	One edit removes offset in favor of compute_offset while the other changes offset to return x - 5.
+bc066f7d82aa	conflict	high	no	Engine.quota has competing returns finish(x) and normalize(x), requiring composition to square the capped input.
+c0dc18418506	conflict	high	no	quota replaces the same return expression with x ** 2 and min(x, 5), requiring a rewrite to min(x, 5) ** 2.
+c0e03e14de96	conflict	high	no	audit.report imports and calls price, which the rename to compute_price removes.
+ca8188536c34	conflict	high	no	One edit removes units in favor of compute_units while the other changes units to return x ** 2.
+d143e139ac12	conflict	high	no	angle replaces the same return expression with -x and x % 5, requiring a rewrite to -(x % 5).
+d9e7cb2194ad	conflict	high	no	audit.report imports and calls quota, which the rename to compute_quota removes.
+db509bd3a121	compatible	high	no	core.report caps x at 2 and core.rank negates x in separate independent functions.
+dba149d5677a	conflict	high	no	One edit changes score to return x * 3 while the other removes score in favor of compute_score.
+dd2f695e2bfd	conflict	high	no	audit.report imports and calls offset, which the rename to compute_offset removes.
+df402baeaf07	conflict	high	no	angle assigns its second positional argument to factor=2 or bias=8 and needs a combined return expression.
+e2ca77fba7f2	conflict	high	no	One edit changes quota to return min(x, 5) while the other removes quota in favor of compute_quota.
+e384423a137a	conflict	high	no	Engine.level has competing returns normalize(x) and finish(x), requiring composition to add 7 after floor division.
+e525173079bd	conflict	high	no	Engine.score replaces return x with either finish(x) or normalize(x), requiring a combined call even though the operations commute.
+e91492b9d968	conflict	high	no	Engine.offset has competing returns normalize(x) and finish(x), requiring composition to take abs(x - 5).
+f082e83418f3	conflict	high	no	audit.report imports and calls balance, which the rename to compute_balance removes.
+f31fba1894ed	conflict	high	no	rank replaces the same return expression with min(x, 2) and -x, requiring a rewrite to min(-x, 2).
+f581c26969a3	conflict	high	no	One edit removes price in favor of compute_price while the other changes price to return x + 4.
+fad2494010d7	conflict	high	no	balance assigns its second positional argument to bias=3 or factor=2 and replaces the same return expression.

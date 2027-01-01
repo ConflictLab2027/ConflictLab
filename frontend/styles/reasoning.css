@@ -1,0 +1,38 @@
+.cc-reason {
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+}
+.cc-reason p, #cc-history p {
+    margin: 8px 0;
+    font-size: var(--font-sm);
+    line-height: 1.55;
+}
+.cc-reason pre {
+    max-height: 18rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--bg-secondary);
+    font: 13px/1.6 var(--font-mono);
+    padding: 12px;
+    border-radius: var(--radius-md);
+}
+.cc-reason .cc-advisory {
+    padding: 10px;
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+#cc-history {
+    margin-top: 16px;
+    padding: 16px;
+}
+.cc-history-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-color);
+    padding: 8px 0;
+    gap: 8px;
+    font-size: var(--font-sm);
+}

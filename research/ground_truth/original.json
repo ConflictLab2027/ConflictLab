@@ -1,0 +1,302 @@
+[
+  {
+    "id": "03d8f2d55041",
+    "label": "conflict",
+    "reason": "Both edit Engine.points and need both helper modules connected."
+  },
+  {
+    "id": "0401294a90fc",
+    "label": "conflict",
+    "reason": "The change to angle targets a definition removed by its peer."
+  },
+  {
+    "id": "060bf9c5eefa",
+    "label": "conflict",
+    "reason": "Both edit Engine.rank and need both helper modules connected."
+  },
+  {
+    "id": "063dfd17d94d",
+    "label": "conflict",
+    "reason": "audit imports angle while the provider removes it."
+  },
+  {
+    "id": "0e8077aded61",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of rank with distinct semantics."
+  },
+  {
+    "id": "124ca27b397e",
+    "label": "conflict",
+    "reason": "The change to rank targets a definition removed by its peer."
+  },
+  {
+    "id": "125cd8e7eba3",
+    "label": "compatible",
+    "reason": "level and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "187b53f9dadb",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of points with distinct semantics."
+  },
+  {
+    "id": "1c469159bde5",
+    "label": "conflict",
+    "reason": "audit imports score while the provider removes it."
+  },
+  {
+    "id": "1cd5297d2b51",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of offset with distinct semantics."
+  },
+  {
+    "id": "1d17126d86ec",
+    "label": "conflict",
+    "reason": "Both replace the return expression of balance. Composition requires reconciliation."
+  },
+  {
+    "id": "2bb4d94da094",
+    "label": "conflict",
+    "reason": "Both edit Engine.balance and need both helper modules connected."
+  },
+  {
+    "id": "35168fbfa9bd",
+    "label": "compatible",
+    "reason": "balance and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "4198d817d16e",
+    "label": "conflict",
+    "reason": "Both edit Engine.price and need both helper modules connected."
+  },
+  {
+    "id": "452cfae73013",
+    "label": "compatible",
+    "reason": "quota and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "4b6aa76b89ba",
+    "label": "conflict",
+    "reason": "The change to level targets a definition removed by its peer."
+  },
+  {
+    "id": "4d189fa3d774",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of score with distinct semantics."
+  },
+  {
+    "id": "4fcbba1ee7d8",
+    "label": "conflict",
+    "reason": "Both replace the return expression of offset. Composition requires reconciliation."
+  },
+  {
+    "id": "50f33c04f385",
+    "label": "conflict",
+    "reason": "The change to balance targets a definition removed by its peer."
+  },
+  {
+    "id": "521c6b5871d0",
+    "label": "compatible",
+    "reason": "price and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "5c4d7fb1aaf9",
+    "label": "compatible",
+    "reason": "score and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "60cdde1f5ee9",
+    "label": "compatible",
+    "reason": "points and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "6891e23e82e5",
+    "label": "conflict",
+    "reason": "Both edit Engine.angle and need both helper modules connected."
+  },
+  {
+    "id": "68992b2d34ed",
+    "label": "conflict",
+    "reason": "Both replace the return expression of points. Composition requires reconciliation."
+  },
+  {
+    "id": "6d309fd33585",
+    "label": "conflict",
+    "reason": "Both replace the return expression of price. Composition requires reconciliation."
+  },
+  {
+    "id": "6f0236235a60",
+    "label": "conflict",
+    "reason": "audit imports units while the provider removes it."
+  },
+  {
+    "id": "746c04c8c854",
+    "label": "conflict",
+    "reason": "Both replace the return expression of level. Composition requires reconciliation."
+  },
+  {
+    "id": "8468cfa3a851",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of quota with distinct semantics."
+  },
+  {
+    "id": "89e33dac1776",
+    "label": "compatible",
+    "reason": "units and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "8dcc74455d19",
+    "label": "conflict",
+    "reason": "Both replace the return expression of score. Composition requires reconciliation."
+  },
+  {
+    "id": "8fffd764f0fd",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of price with distinct semantics."
+  },
+  {
+    "id": "90fd6dfe319c",
+    "label": "compatible",
+    "reason": "offset and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "9597750b7189",
+    "label": "conflict",
+    "reason": "audit imports rank while the provider removes it."
+  },
+  {
+    "id": "97c30ca3608c",
+    "label": "conflict",
+    "reason": "Both replace the return expression of units. Composition requires reconciliation."
+  },
+  {
+    "id": "a496b39733fe",
+    "label": "compatible",
+    "reason": "angle and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "a882336d6d07",
+    "label": "conflict",
+    "reason": "The change to points targets a definition removed by its peer."
+  },
+  {
+    "id": "a8d3fb091e83",
+    "label": "conflict",
+    "reason": "Both edit Engine.units and need both helper modules connected."
+  },
+  {
+    "id": "ac622279c5a4",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of units with distinct semantics."
+  },
+  {
+    "id": "b19d27eff793",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of level with distinct semantics."
+  },
+  {
+    "id": "b272d8e71c42",
+    "label": "conflict",
+    "reason": "audit imports level while the provider removes it."
+  },
+  {
+    "id": "b50cc2692404",
+    "label": "conflict",
+    "reason": "audit imports points while the provider removes it."
+  },
+  {
+    "id": "bbcc7bbe82ba",
+    "label": "conflict",
+    "reason": "The change to offset targets a definition removed by its peer."
+  },
+  {
+    "id": "bc066f7d82aa",
+    "label": "conflict",
+    "reason": "Both edit Engine.quota and need both helper modules connected."
+  },
+  {
+    "id": "c0dc18418506",
+    "label": "conflict",
+    "reason": "Both replace the return expression of quota. Composition requires reconciliation."
+  },
+  {
+    "id": "c0e03e14de96",
+    "label": "conflict",
+    "reason": "audit imports price while the provider removes it."
+  },
+  {
+    "id": "ca8188536c34",
+    "label": "conflict",
+    "reason": "The change to units targets a definition removed by its peer."
+  },
+  {
+    "id": "d143e139ac12",
+    "label": "conflict",
+    "reason": "Both replace the return expression of angle. Composition requires reconciliation."
+  },
+  {
+    "id": "d9e7cb2194ad",
+    "label": "conflict",
+    "reason": "audit imports quota while the provider removes it."
+  },
+  {
+    "id": "db509bd3a121",
+    "label": "compatible",
+    "reason": "rank and report have separate bodies and no mutual references."
+  },
+  {
+    "id": "dba149d5677a",
+    "label": "conflict",
+    "reason": "The change to score targets a definition removed by its peer."
+  },
+  {
+    "id": "dd2f695e2bfd",
+    "label": "conflict",
+    "reason": "audit imports offset while the provider removes it."
+  },
+  {
+    "id": "df402baeaf07",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of angle with distinct semantics."
+  },
+  {
+    "id": "e2ca77fba7f2",
+    "label": "conflict",
+    "reason": "The change to quota targets a definition removed by its peer."
+  },
+  {
+    "id": "e384423a137a",
+    "label": "conflict",
+    "reason": "Both edit Engine.level and need both helper modules connected."
+  },
+  {
+    "id": "e525173079bd",
+    "label": "conflict",
+    "reason": "Both edit Engine.score and need both helper modules connected."
+  },
+  {
+    "id": "e91492b9d968",
+    "label": "conflict",
+    "reason": "Both edit Engine.offset and need both helper modules connected."
+  },
+  {
+    "id": "f082e83418f3",
+    "label": "conflict",
+    "reason": "audit imports balance while the provider removes it."
+  },
+  {
+    "id": "f31fba1894ed",
+    "label": "conflict",
+    "reason": "Both replace the return expression of rank. Composition requires reconciliation."
+  },
+  {
+    "id": "f581c26969a3",
+    "label": "conflict",
+    "reason": "The change to price targets a definition removed by its peer."
+  },
+  {
+    "id": "fad2494010d7",
+    "label": "conflict",
+    "reason": "Both redefine the second positional parameter of balance with distinct semantics."
+  }
+]

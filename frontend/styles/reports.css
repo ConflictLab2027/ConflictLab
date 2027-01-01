@@ -1,0 +1,11 @@
+#report-center [hidden] { display: none; }
+#report-center form, #report-center .rp-links { display:flex; flex-wrap:wrap; align-items:end; gap:14px; margin-top:16px; }
+#report-center label { min-width:0; font-size:var(--font-sm); font-weight:600; }
+#report-center select { margin-top:6px; min-width:0; max-width:100%; }
+#report-center p, #report-center .rp-links { font-size:var(--font-sm); line-height:1.6; margin-top:10px; }
+#report-center .rp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:12px; }
+#report-center h3, #report-center summary { font-size:16px; margin:18px 0 10px; }
+#report-center pre { white-space:pre-wrap; padding:12px; background:var(--bg-secondary); font:13px/1.6 var(--font-mono); max-height:320px; overflow:auto; }
+#report-center { overflow-wrap:anywhere; }
+#report-center summary, #report-center .rp-links a { cursor:pointer; color:var(--primary); }
+#report-center .dashboard-heading { flex-wrap:wrap; gap:10px; }

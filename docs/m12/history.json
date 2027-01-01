@@ -1,0 +1,79 @@
+{
+  "enabled": true,
+  "head": "b1dc0e98df7affda8eacc8a61f3c617b7bc409d5",
+  "events": [
+    {
+      "action": "rollback",
+      "at": "2026-12-15T12:10:41.891734+00:00",
+      "baseline_commit": "b99f17b938df2319fe3d4f17f24ec823047ecb5e",
+      "baseline_hash": "1a2b4b8effa651ddaad1fcf4684a70af3fad5ceab4a68e150fb2c41e7ad4a7d1",
+      "manifest": "8d8f14d246a8f7cc7495d7544a91e48c6c1e459e2bec8039a33290bbf7f9eab1",
+      "project_id": 1,
+      "repository": "ff726b7c6750411f80c3677e089abd83",
+      "restored": "945d8b47bb312eccb1bf71ecd324c3e19c2a2e12",
+      "commit": "b1dc0e98df7affda8eacc8a61f3c617b7bc409d5",
+      "tree": "cb836e5f3208fd219ebc864e061c236d0a881063",
+      "parents": [
+        "bde5378553ae2f16eb015eb18742985b1c55f828"
+      ]
+    },
+    {
+      "action": "accepted",
+      "at": "2026-12-15T12:10:37.422686+00:00",
+      "baseline_commit": "b99f17b938df2319fe3d4f17f24ec823047ecb5e",
+      "baseline_hash": "1a2b4b8effa651ddaad1fcf4684a70af3fad5ceab4a68e150fb2c41e7ad4a7d1",
+      "candidate_id": "b6cca44464cb4a7bd350e274df6d3bfeb359dbe68c4f3d33c0cc7e07a614a3ff",
+      "manifest": "b6cca44464cb4a7bd350e274df6d3bfeb359dbe68c4f3d33c0cc7e07a614a3ff",
+      "mode": "independent",
+      "paths": [
+        "sample.py"
+      ],
+      "plan_hash": "267d06069d819c7eb30f79d4913b26b688786ee0f535e94638f36bb3983174a3",
+      "project_id": 1,
+      "report_hash": "1dd27bf3dced0a26f1030377f22ce474f785cfac08afa53f7eb4f6d495886dbd",
+      "repository": "ff726b7c6750411f80c3677e089abd83",
+      "snapshot": "945d8b47bb312eccb1bf71ecd324c3e19c2a2e12",
+      "commit": "bde5378553ae2f16eb015eb18742985b1c55f828",
+      "tree": "6fbbf04d6a844d7daea5087f0cdfb019d0ee0750",
+      "parents": [
+        "945d8b47bb312eccb1bf71ecd324c3e19c2a2e12",
+        "6ec6404ed47df62c1177d945fd480f72b820b5ac",
+        "16afc220aa93e7c420b807ca476337d3af3ccf72"
+      ]
+    },
+    {
+      "action": "rejected",
+      "at": "2026-12-15T12:10:26.482384+00:00",
+      "baseline_commit": "b99f17b938df2319fe3d4f17f24ec823047ecb5e",
+      "baseline_hash": "1a2b4b8effa651ddaad1fcf4684a70af3fad5ceab4a68e150fb2c41e7ad4a7d1",
+      "candidate_id": "b6cca44464cb4a7bd350e274df6d3bfeb359dbe68c4f3d33c0cc7e07a614a3ff",
+      "manifest": "8d8f14d246a8f7cc7495d7544a91e48c6c1e459e2bec8039a33290bbf7f9eab1",
+      "mode": "independent",
+      "paths": [
+        "sample.py"
+      ],
+      "plan_hash": "267d06069d819c7eb30f79d4913b26b688786ee0f535e94638f36bb3983174a3",
+      "project_id": 1,
+      "report_hash": "8c0f293b6628b8cb35d7c88d21adb41783b7a6007fc231aaf2e1d3648a65d7c6",
+      "repository": "ff726b7c6750411f80c3677e089abd83",
+      "snapshot": "663a62b5fb175def700a094af2c506c395ff561c",
+      "commit": "945d8b47bb312eccb1bf71ecd324c3e19c2a2e12",
+      "tree": "cb836e5f3208fd219ebc864e061c236d0a881063",
+      "parents": [
+        "663a62b5fb175def700a094af2c506c395ff561c"
+      ]
+    },
+    {
+      "action": "snapshot",
+      "at": "2026-12-15T12:10:26.482384+00:00",
+      "baseline_commit": "b99f17b938df2319fe3d4f17f24ec823047ecb5e",
+      "baseline_hash": "1a2b4b8effa651ddaad1fcf4684a70af3fad5ceab4a68e150fb2c41e7ad4a7d1",
+      "manifest": "8d8f14d246a8f7cc7495d7544a91e48c6c1e459e2bec8039a33290bbf7f9eab1",
+      "project_id": 1,
+      "repository": "ff726b7c6750411f80c3677e089abd83",
+      "commit": "663a62b5fb175def700a094af2c506c395ff561c",
+      "tree": "cb836e5f3208fd219ebc864e061c236d0a881063",
+      "parents": []
+    }
+  ]
+}

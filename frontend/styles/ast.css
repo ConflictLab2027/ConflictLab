@@ -1,0 +1,88 @@
+#ast-explorer .ast-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    padding: 18px;
+}
+.ast-controls label {
+    flex: 1 1 155px;
+    min-width: 0;
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+.ast-controls label:nth-child(2) { flex-grow: 3; }
+#ast-explorer select { width: 100%; margin-top: 6px; }
+#ast-explorer button:disabled { opacity: .6; cursor: default; }
+#ast-summary { width: 100%; color: var(--text-secondary); font-size: var(--font-sm); }
+#ast-message:not(:empty) {
+    background: var(--warning-bg);
+    color: var(--warning);
+    padding: 12px;
+    margin-top: 14px;
+    border-radius: var(--radius-md);
+    overflow-wrap: anywhere;
+}
+.ast-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+    margin: 18px 0;
+}
+#ast-explorer .ast-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: clamp(390px, 59vh, 800px);
+    padding: 16px;
+    gap: 10px;
+}
+.ast-panel h2 { font-size: var(--font-lg); }
+.ast-panel pre, #ast-tree {
+    margin: 0;
+    overflow: auto;
+    font: 13px/1.65 var(--font-mono);
+}
+#ast-tree { flex: 1; }
+#ast-tree div {
+    margin-left: 10px;
+    padding-left: 6px;
+    border-left: 1px solid var(--border-color);
+}
+#ast-tree button {
+    display: block;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 4px 6px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    min-width: 100%;
+    width: max-content;
+}
+#ast-tree button::before { display: inline-block; width: 16px; content: "·"; }
+#ast-tree button[aria-expanded=false]::before { content: "▸"; }
+#ast-tree button[aria-expanded=true]::before { content: "▾"; }
+#ast-tree button:hover { background: var(--bg-tertiary); }
+#ast-tree button[aria-current] { background: var(--primary-light); color: var(--primary); }
+#ast-detail {
+    max-height: 38%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    color: var(--text-secondary);
+}
+#ast-source {
+    position: relative;
+    flex: 1;
+    background: var(--bg-secondary);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    white-space: pre;
+}
+#ast-source mark { background: var(--primary-light); color: var(--primary); }
+@media (max-width: 980px) {
+    .ast-grid { grid-template-columns: minmax(0, 1fr); }
+}

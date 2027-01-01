@@ -1,0 +1,128 @@
+{
+  "schema": "conflictlab.validation.v1",
+  "project_id": 1,
+  "candidate_id": "216146aa77b1912211381c32a993ba501bd93847bda2bd6122ad89e5c253fe70",
+  "plan_hash": "1683cc9955377013e060f49bb8750b92783589caa8eb3a134106dc1906d3426d",
+  "snapshot": "1a7deca92aad1fbe0e0dc883ab522b24750d9232d11c465075a7eb77ec1a9b2a",
+  "baseline_commit": "d08e2d2c514a759f4fc4d1d89b335088dd5f13ca",
+  "baseline_hash": "50888ad0911a9ea6f5ab6cd696fd78d68a3c068d68705ec71dcda1142d07bc26",
+  "at": "2026-12-15T08:43:56.613665+00:00",
+  "versions": {
+    "baseline": {
+      "files": 2,
+      "tests": [
+        "test_sample.py::test_value"
+      ],
+      "test_count": 1,
+      "issues": [],
+      "issue_count": 0,
+      "syntax_errors": 0
+    },
+    "agent_a": {
+      "files": 2,
+      "tests": [
+        "test_sample.py::test_value"
+      ],
+      "test_count": 1,
+      "issues": [],
+      "issue_count": 0,
+      "syntax_errors": 0
+    },
+    "agent_b": {
+      "files": 2,
+      "tests": [
+        "test_sample.py::test_value"
+      ],
+      "test_count": 1,
+      "issues": [],
+      "issue_count": 0,
+      "syntax_errors": 0
+    },
+    "candidate": {
+      "files": 2,
+      "tests": [
+        "test_sample.py::test_value"
+      ],
+      "test_count": 1,
+      "issues": [],
+      "issue_count": 0,
+      "syntax_errors": 0
+    }
+  },
+  "checks": [
+    {
+      "criterion": "pytest test_sample.py::test_value",
+      "states": {
+        "baseline": "passed",
+        "agent_a": "failed",
+        "agent_b": "passed",
+        "candidate": "failed"
+      },
+      "regression": true
+    }
+  ],
+  "status": "failed",
+  "static_passed": true,
+  "blockers": [],
+  "feedback": "Required test did not pass on both baseline and candidate · test_sample.py::test_value\nRequired tests failed or could not be compared.\nRegression · test_sample.py::test_value",
+  "runtime": {
+    "enabled": true,
+    "ready": true,
+    "timeout": 120,
+    "results": {
+      "baseline": {
+        "status": "passed",
+        "exit": 0,
+        "tests": {
+          "test_sample.py::test_value": "passed"
+        },
+        "output": ".                                                                        [100%]\n1 passed in 0.00s\n",
+        "errors": "",
+        "seconds": 1.063
+      },
+      "agent_a": {
+        "status": "failed",
+        "exit": 1,
+        "tests": {
+          "test_sample.py::test_value": "failed"
+        },
+        "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________________ test_value __________________________________\ntest_sample.py:4: in test_value\n    assert value in (1, 27)\nE   assert 12 in (1, 27)\n=========================== short test summary info ============================\nFAILED test_sample.py::test_value - assert 12 in (1, 27)\n1 failed in 0.02s\n",
+        "errors": "",
+        "seconds": 1.078
+      },
+      "agent_b": {
+        "status": "passed",
+        "exit": 0,
+        "tests": {
+          "test_sample.py::test_value": "passed"
+        },
+        "output": ".                                                                        [100%]\n1 passed in 0.00s\n",
+        "errors": "",
+        "seconds": 1.047
+      },
+      "candidate": {
+        "status": "failed",
+        "exit": 1,
+        "tests": {
+          "test_sample.py::test_value": "failed"
+        },
+        "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________________ test_value __________________________________\ntest_sample.py:4: in test_value\n    assert value in (1, 27)\nE   assert 12 in (1, 27)\n=========================== short test summary info ============================\nFAILED test_sample.py::test_value - assert 12 in (1, 27)\n1 failed in 0.02s\n",
+        "errors": "",
+        "seconds": 1.078
+      }
+    },
+    "regressions": {
+      "agent_a": [
+        "test_sample.py::test_value"
+      ],
+      "agent_b": [],
+      "candidate": [
+        "test_sample.py::test_value"
+      ]
+    },
+    "image": "sha256:497b941c02e45e7ca6b1b54691f3e53f9a30508119d2ff42715a5880b805f6b9"
+  },
+  "merge_eligible": false,
+  "seconds": 5.1784,
+  "report_hash": "ed88e79d4e169bafb6954603d0265a306f3e237706cb5ffeedd9533eead628e0"
+}
